@@ -26,3 +26,13 @@ The record covers scanning attempts, problems and reflections, manual editing in
 The record covers measuring the pliers, sketches, modeling in Fusion, problems with the first print, splitting the structure and designing the joint, the second print, and installation testing. Model files and dimensioned review drawings are available for download.
 
 > Status: printing and installation testing are complete. The joint fit can still be improved; the dimensioned drawings remain labeled as review versions.
+
+## License
+
+Content in this repository is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+- ✅ You may read, learn from, share and adapt it
+- ✅ You must give appropriate credit (Hunhung + a link to this repository)
+- ❌ **Commercial use is not permitted** — including paid courses, paid products or commercial display
+
+Images, 3D models, documents and text are all covered by the same license. Full terms in [LICENSE](LICENSE).
