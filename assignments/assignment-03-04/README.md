@@ -6,9 +6,7 @@
 
 [双语网页版](https://hunhung.github.io/htam-2026/assignments/assignment-03-04/laser-20261207-bilingual-review.html)
 
-制造万物 03 & 04 · 激光切割 ｜ 2026.12.7
-
-小组成员：乐婕雯 Le Jiewen、汪小棠 Wang Xiaotang、朱詠錡 Zhu Yongqi
+制造万物 03 & 04 · 激光切割
 
 ## 作业背景
 
