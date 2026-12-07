@@ -1,4 +1,4 @@
-# 【激光切割：】Go Big or Go Mahjong · 大有牌面
+# Laser Cutting: Go Big or Go Mahjong · 大有牌面
 
 [Source inventory](source-inventory.csv) · [Original notes](source/process-record.txt)
 

@@ -27,7 +27,7 @@ The record covers measuring the pliers, sketches, modeling in Fusion, problems w
 
 > Status: printing and installation testing are complete. The joint fit can still be improved; the dimensioned drawings remain labeled as review versions.
 
-## Assignments 3–4 · 【激光切割：】Go Big or Go Mahjong
+## Assignments 3–4 · Laser Cutting: Go Big or Go Mahjong
 
 2026.12.07 · Laser Cutting
 

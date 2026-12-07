@@ -1,4 +1,4 @@
-# 【激光切割：】大有牌面 · Go Big or Go Mahjong
+# 激光切割：大有牌面 · Go Big or Go Mahjong
 
 [文件清单](source-inventory.csv) · [原始记录 TXT](source/process-record.txt)
 
