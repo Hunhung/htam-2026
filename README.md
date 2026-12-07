@@ -27,13 +27,15 @@
 
 > 状态：已完成打印与安装测试，榫卯配合仍可继续优化；尺寸图保留审查版标识。
 
-## 第三、四次作业：大有牌面 · Go Big or Go Mahjong
+## 第三、四次作业：【激光切割：】大有牌面 · Go Big or Go Mahjong
 
 2026.12.07 · 激光切割
 
 [中文记录](assignments/assignment-03-04/README.md) · [English](assignments/assignment-03-04/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-03-04/laser-20261207-bilingual-review.html)
 
 用激光切割瓦楞纸板制作麻将桌面收纳盒。记录从侧面插销试作到最终切割与组装的过程，附 xTool 工程与 SVG 图纸。
+
+> 状态：已完成激光切割、组装与上色。最终 xTool 切割工程和原尺寸 SVG 图纸均可下载。
 
 ## 许可
 

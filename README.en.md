@@ -27,13 +27,15 @@ The record covers measuring the pliers, sketches, modeling in Fusion, problems w
 
 > Status: printing and installation testing are complete. The joint fit can still be improved; the dimensioned drawings remain labeled as review versions.
 
-## Assignments 3–4 · Go Big or Go Mahjong
+## Assignments 3–4 · 【激光切割：】Go Big or Go Mahjong
 
 2026.12.07 · Laser Cutting
 
 [中文记录](assignments/assignment-03-04/README.md) · [English](assignments/assignment-03-04/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-03-04/laser-20261207-bilingual-review.html)
 
 Laser-cut mahjong desk organizers, from early connector tests to the finished cardboard tiles. Includes the final xTool project and SVG layout.
+
+> Status: Laser cutting, assembly and coloring are complete. The final xTool project and full-size SVG layout are available to download.
 
 ## License
 
