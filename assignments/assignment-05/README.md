@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.en.md)
 
+[双语网页版](https://hunhung.github.io/htam-2026/assignments/assignment-05/eda-20261215-bilingual-review.html)
+
 制造万物 05 · 自主练习尝试
 
 # 制造万物 05｜第一次从原理图到 PCB

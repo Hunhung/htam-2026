@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.en.md)
 
+[Bilingual review page](https://hunhung.github.io/htam-2026/assignments/assignment-05/eda-20261215-bilingual-review.html)
+
 How Things Are Made 05 · Self-initiated practice
 
 # How Things Are Made 05｜From Schematic to PCB for the First Time

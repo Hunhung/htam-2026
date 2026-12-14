@@ -41,7 +41,7 @@
 
 2026.12.14–15 · 嘉立创 EDA 首次学习
 
-[中文记录](assignments/assignment-05/README.md) · [English](assignments/assignment-05/README.en.md)
+[中文记录](assignments/assignment-05/README.md) · [English](assignments/assignment-05/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-05/eda-20261215-bilingual-review.html)
 
 一次自主练习，不是课程指定作业。零基础从建工程开始，走完器件选型、原理图、PCB 布线、板框、3D 预览与 DRC，含 23 张过程截图与 EDA 工程源文件。
 

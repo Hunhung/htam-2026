@@ -41,7 +41,7 @@ Laser-cut mahjong desk organizers, from early connector tests to the finished ca
 
 2026.12.14–15 · First EasyEDA practice
 
-[中文记录](assignments/assignment-05/README.md) · [English record](assignments/assignment-05/README.en.md)
+[中文记录](assignments/assignment-05/README.md) · [English record](assignments/assignment-05/README.en.md) · [Bilingual review page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-05/eda-20261215-bilingual-review.html)
 
 A self-initiated practice, not an assigned course brief. Starting from zero with creating a project, it covers part selection, the schematic, PCB routing, the board outline, the 3D preview and DRC, with 23 process screenshots and the EDA project source files.
 
