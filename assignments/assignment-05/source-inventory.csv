@@ -1,0 +1,30 @@
+repository_file,original_file,note
+images/01_image(7).webp,images/01_image(7).webp,图 01 初始界面
+images/02_image(8).webp,images/02_image(8).webp,图 02 新建工程窗口；已打码：工程路径栏本机用户名涂为 ***
+images/03_image(9).webp,images/03_image(9).webp,图 03 工程创建完成
+images/04_image(10).webp,images/04_image(10).webp,图 04 空白原理图
+images/05_image(20261214-162609).webp,images/05_image(20261214-162609).webp,图 05 用户亲手绘制的电路
+images/06_image(20261214-163357).webp,images/06_image(20261214-163357).webp,图 06 错误入口
+images/07_image(20261214-163703).webp,images/07_image(20261214-163703).webp,图 07 成功打开器件库
+images/08_image(20261214-164528).webp,images/08_image(20261214-164528).webp,图 08 用户标出的困惑
+images/09_image(20261214-164936).webp,images/09_image(20261214-164936).webp,图 09 筛选结果
+images/10_image(20261214-165252).webp,images/10_image(20261214-165252).webp,图 10 成功放置 R1
+images/11_image(20261214-165435).webp,images/11_image(20261214-165435).webp,图 11 LED 与电阻
+images/12_image(20261214-165914).webp,images/12_image(20261214-165914).webp,图 12 用户主动找到了工具栏及 Alt+W
+images/13_image(20261214-170142).webp,images/13_image(20261214-170142).webp,图 13 网络端口探索
+images/14_image(20261214-170240).webp,images/14_image(20261214-170240).webp,图 14 串联电容尝试
+images/15_image(20261214-171021).webp,images/15_image(20261214-171021).webp,图 15 用户自行完成主要原理图
+images/16_image(20261214-171408).webp,images/16_image(20261214-171408).webp,图 16 完整原理图
+images/17_image(20261214-171715).webp,images/17_image(20261214-171715).webp,图 17 确认导入信息
+images/18_image(20261214-171842).webp,images/18_image(20261214-171842).webp,图 18 PCB 初始状态
+images/19_image(20261214-172408).webp,images/19_image(20261214-172408).webp,图 19 用户完成布线
+images/20_image(20261214-172704).webp,images/20_image(20261214-172704).webp,图 20 板框与属性
+images/21_image(20261214-172735).webp,images/21_image(20261214-172735).webp,图 21 3D 预览角度一
+images/22_image(20261214-172742).webp,images/22_image(20261214-172742).webp,图 22 3D 预览角度二
+images/23_image(20261214-172816).webp,images/23_image(20261214-172816).webp,图 23 PCB DRC 检查结果
+source/261214学习1/261214学习1.eprj3,source/261214学习1/261214学习1.eprj3,工程文件（eprj3 文件夹化格式，引用各子文件）
+source/261214学习1/eprj3-intro.md,source/261214学习1/eprj3-intro.md,eprj3 工程格式说明（中英对照）
+source/261214学习1/sch/Schematic1/P1.esch2,source/261214学习1/sch/Schematic1/P1.esch2,原理图图页（符号与网络）
+source/261214学习1/sch/Schematic1/Schematic1.ecfg,source/261214学习1/sch/Schematic1/Schematic1.ecfg,原理图配置
+source/261214学习1/pcb/PCB1.epcb2,source/261214学习1/pcb/PCB1.epcb2,PCB 文件（封装、铜线与板框）
+source/261214学习1/panel/Panel1.epan2,source/261214学习1/panel/Panel1.epan2,拼板文件（本次未使用）

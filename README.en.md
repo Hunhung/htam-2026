@@ -37,6 +37,16 @@ Laser-cut mahjong desk organizers, from early connector tests to the finished ca
 
 > Status: Laser cutting, assembly and coloring are complete. The final xTool project and full-size SVG layout are available to download.
 
+## Record 5 (self-initiated practice): from schematic to PCB
+
+2026.12.14–15 · First EasyEDA practice
+
+[中文记录](assignments/assignment-05/README.md) · [English record](assignments/assignment-05/README.en.md)
+
+A self-initiated practice, not an assigned course brief. Starting from zero with creating a project, it covers part selection, the schematic, PCB routing, the board outline, the 3D preview and DRC, with 23 process screenshots and the EDA project source files.
+
+> Status: the digital design loop is complete, with PCB DRC at 126 checks and 0 problems; the board has not been fabricated, powered or simulated, and the H1 device-standardisation warning is still to be dealt with.
+
 ## License
 
 Content in this repository is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

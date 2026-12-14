@@ -37,6 +37,16 @@
 
 > 状态：已完成激光切割、组装与上色。最终 xTool 切割工程和原尺寸 SVG 图纸均可下载。
 
+## 第五次记录（自主练习）：从原理图到 PCB
+
+2026.12.14–15 · 嘉立创 EDA 首次学习
+
+[中文记录](assignments/assignment-05/README.md) · [English](assignments/assignment-05/README.en.md)
+
+一次自主练习，不是课程指定作业。零基础从建工程开始，走完器件选型、原理图、PCB 布线、板框、3D 预览与 DRC，含 23 张过程截图与 EDA 工程源文件。
+
+> 状态：数字设计闭环完成，PCB DRC 126 项 0 问题；未制板、未通电、未仿真，H1 器件标准化警告待处理。
+
 ## 许可
 
 本仓库内容采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh)（署名—非商业性使用 4.0 国际）许可：
