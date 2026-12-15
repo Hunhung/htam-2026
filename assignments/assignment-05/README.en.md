@@ -97,7 +97,7 @@ The place to take parts from is at the top: Place → Device (it may also read D
 
 ![Figure 07](images/07_image(20261214-163703).webp)
 
-**Figure 07｜Device library:** you can filter by category, brand, footprint, capacitance or resistance and tolerance, or search by part number and product code. Prices, stock and datasheets appear because the EDA is linked to the parts store; placing a part is not ordering it.
+**Figure 07｜Device library:** you can filter by category, brand, footprint, capacitance or resistance and tolerance, or search by part number and product code.
 
 In the screenshot I stopped on `FCC0805B104K500DT`: 0805 size, 100nF capacitance, ±10% tolerance, 50V rating, product code C5137467. The 100nF was just an example I happened to click; it cannot produce a visible delay.
 
@@ -114,25 +114,15 @@ E = ½CU²: the energy stored in an ideal capacitor, in joules. At the same volt
 
 Electrolytic capacitors are polarized and must not be connected backwards.
 
-### Why time is involved
-
-Charge does not flow into a capacitor in unlimited amounts instantly. Current is how much charge moves per second; if there is more charge to move, or less moving per second, reaching the same voltage takes longer.
-
 For an ideal constant-voltage source charging a capacitor through a resistor (fixed R and C, capacitor starting at 0V, no other parallel load), with supply voltage Vs:
 
 - Total charge the capacitor eventually needs: Qfinal = C × Vs.
 - At the start the capacitor is at 0V, so the resistor takes all of Vs and the initial current is I0 = Vs/R.
 - Total charge divided by the initial charging rate: Qfinal / I0 = (C × Vs)/(Vs/R) = RC.
 
-The unit of that result is indeed seconds: Ω × F = (V/A) × (Coulomb/V) = Coulomb/A = s. It is a characteristic time, not how long it takes to fill up, because the initial current does not stay constant.
-
-### Why it charges more slowly
+The unit of that result is indeed seconds: Ω × F = (V/A) × (Coulomb/V) = Coulomb/A = s.
 
 The capacitor gradually builds up its own voltage Uc. The voltage across the series resistor is Vs − Uc, so the current is I = (Vs − Uc)/R; the closer Uc gets to Vs, the smaller the current.
-
-Because of that, the ideal model has no finite "fully charged" time, which is why τ is used as a single scale to describe how fast it changes.
-
-### What τ has to do with the fixed 63.2%
 
 The time constant of a first-order RC circuit is defined as:
 
@@ -141,10 +131,6 @@ The time constant of a first-order RC circuit is defined as:
 The ideal charging formula is Uc(t) = Vs × (1 − exp(−t/τ)). Substituting t=τ gives Uc/Vs = 1 − exp(−1) ≈ 0.632.
 
 τ is therefore the time to charge from 0V to about 63.2% of the final voltage.
-
-### Why this matters for design
-
-Changing R and C changes how the voltage varies over time, which is useful for light fades, button debouncing, filtering and timing. Real applications usually need transistors, comparators or dedicated driver circuits to do it accurately.
 
 The LED branch on this board is not a pure linear resistor, and there is a parallel load while charging, so you cannot take τ=R1×C2 or R2×C2 as the number of seconds until the LED goes out.
 
@@ -249,7 +235,7 @@ The nets and components on this board are:
 | SW1 | two-pin SMD button | visible in the screenshot and the 3D view; exact part number, whether it is normally open, and the current rating still need checking |
 | H1 | two-pin header, planned 2.54mm pitch | picked from the general library, footprint and body visible in the preview; the purchasing part-number warning is not resolved |
 
-C1 (100nF) was a trial part that has been replaced and is not counted among these six. The pin 1/2 assignment of H1 is my own choice; adding +/− silkscreen later would reduce the risk of plugging it in backwards.
+C1 (100nF) was a trial part that has been replaced and is not counted among these six.
 
 The values were estimated like this: 5V supply, red LED forward drop taken as about 2V, aiming for around 10mA, which gives (5−2)/0.01=300Ω, so I picked the common 330Ω. That calculation assumes a single current-limiting resistor. With R2 added, the steady-state LED current is smaller — using the same 2V estimate, with the button held and the capacitor at steady state, I ≈ (5−2)/(220+330) ≈ 5.45mA and the capacitor settles at about 5−0.00545×220 ≈ 3.8V. A real LED's forward drop varies with current and temperature, so this is an estimate, not a measurement.
 
@@ -292,8 +278,6 @@ First switch the unit dropdown at the top to mm (shortcut Q). Then Place → Bor
 ![Figure 20](images/20_image(20261214-172704).webp)
 
 **Figure 20｜Outline and properties:** 35.687 mm wide, 25.908 mm high, corner radius 0 mm, and the rectangle is on the board outline layer. You can edit the size and corners directly on the right.
-
-The board shape and the circuit logic can be fairly independent. Later, within what the manufacturing rules allow, other shapes are worth trying, and it can also be combined with 3D-printed enclosures or laser-cut structures.
 
 Then click 3D at the top (or go through the View menu).
 
