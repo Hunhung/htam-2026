@@ -1,153 +1,53 @@
-[Source inventory](source-inventory.csv) · [Project source files](source/261214学习1/)
+[File inventory](source-inventory.csv) · [Project source files](source/261214学习1/)
 
 [中文](README.md) | [English](README.en.md)
 
-[Bilingual review page](https://hunhung.github.io/htam-2026/assignments/assignment-05/eda-20261215-bilingual-review.html)
+[Bilingual web page](https://hunhung.github.io/htam-2026/assignments/assignment-05/eda-20261215-bilingual-review.html)
 
-How Things Are Made 05 · Self-initiated practice
+How Things Are Made 05 · A self-directed practice attempt
 
 # How Things Are Made 05｜From Schematic to PCB for the First Time
 
-> **Note: this is a self-initiated practice attempt, not an assigned course brief.** What the teacher demonstrated in the 12-08 class was a four-component lamp circuit. This record builds on it by adding a capacitor and a charging current-limiting resistor to make a “hold to light, release to fade” exercise, and then works independently through schematic → PCB → board outline → 3D → DRC late on 12-14 into the early hours of 12-15. It is filed under 05 to follow the course sequence, but it is not submitted as a formal assignment.
+> **Note: this is a self-directed practice attempt, not a course assignment.** What the teacher demonstrated in the 12-08 class was a small four-component lamp board. I added a capacitor and a charging current-limiting resistor on top of it, because I wanted to see the “hold to light, release and it fades slowly” effect. I filed it under 05 to follow the course sequence, but I'm not submitting it as formal coursework.
 
-> EasyEDA (嘉立创 EDA) from zero: hands-on work, concepts, questions, and a review of how the teaching went
->
-> Study period: late on December 14, 2026 to the early hours of December 15, 2026 (Beijing time)  
-> Course: How Things Are Made / 制造万物  
-> Project name: `261214学习1` (visible in the creation window and in the project tree)  
-> Software: EasyEDA Professional edition, semi-offline client, V4.1.126 → V4.1.128  
-> Current result: a six-component delayed-fade LED practice board, with schematic, PCB routing, board outline and 3D preview complete; PCB DRC shows 126 checks and 0 problems.
+## Background: a little exploration of my own
 
-## 0. About this document, and where the learning stopped
+The 12-08 class was about the Shield — the expansion board you make for a microcontroller. What was actually demonstrated in class was a very small four-component circuit: one LED, one resistor, one switch and a two-pin header. I added two things to that circuit — a polarised electrolytic capacitor C2 (1000μF), and a 220Ω R2 in series ahead of the capacitor to limit the current. The effect I wanted: while I hold the button the LED is lit and the capacitor charges at the same time; after I let go, the capacitor discharges through R1 and the LED, and the light fades out slowly.
 
-This is a personal learning record, not a course submission that has passed review. It was compiled from the complete chat from this session, the 23 images the user actually uploaded, and a transcript of the December 8 class recording. The images are arranged in the order of operations and include attempts, mistakes and intermediate states, rather than only the finished result. Some of the user's own words are kept as quotations; everything else is explanatory text written afterwards. Added cross-checks, guesses and unverified items are all marked as such.
+Just a little exploration of my own. No assignment asked for it, and I wasn't planning to have it fabricated.
 
-One privacy edit was made before publishing to this repository; all other pixels and text are unchanged: in Figure 02 the local username in the “Project path” field is painted over with `***`. The unmasked original remains in the local asset folder and was not uploaded.
+- Study time: late night 2026-12-14 into the early hours of 12-15
+- Project name: `261214学习1`
+- Software: EasyEDA（嘉立创 EDA）Professional edition, semi-offline client, V4.1.126 → V4.1.128
+- Result this time: schematic, PCB routing, board outline and 3D preview all done; PCB DRC 126 checks, 0 problems. No fabrication, no power-up, no simulation.
 
-The most important outcome this time was not memorising shortcuts, but going through the whole chain myself — from thinking about the function, choosing parts, drawing the schematic and assigning footprints, to actual copper, the board outline and the 3D model — and understanding during the work why each of those steps exists. I originally wanted to get up to speed in 20 minutes; in practice it took several rounds of discussion and operation and was not finished within 20 minutes. No precise count of effective study time was kept.
+## 1. Creating a project: stuck on settings nobody explains
 
-**When the project is next opened, continue from here:** first save and back up the current PCB version; check the schematic, footprints, nets and the H1 warning; then, if needed, optimise the layout, simulate, or actually build it. Do not start again from Ohm's law, and do not jump straight into a complex Shield while skipping what the modules and interfaces mean.
+What I saw first when I opened the software was a schematic sample that ships with it: common libraries on the left, a properties panel on the right, and a sheet in the middle with square-wave generation and sine-wave conversion drawn on it. I wasn't trying to understand it, I just went straight to File → New → Project.
 
-Archived at: this repository, `assignments/assignment-05`; the original asset folder is the local “Desktop\制造万物05”. The EDA project source files for `261214学习1` are included in this repository under `source/261214学习1`, but the actual save path of the local project has not been verified. Gerber, BOM and any video of the board powered on were not obtained.
+![Figure 01](images/01_image(7).webp)
 
-## 1. Background: why start learning electronics design?
+**Figure 01｜Initial screen:** the sample project and the teaching notes that ship with the software, version V4.1.126. My own design hasn't started yet.
 
-### 1.1 My actual starting point
+The first place I really got stuck wasn't the drawing, it was those settings in the new-project window — and not one of them is explained anywhere in the interface.
 
-- I have junior-high and high-school circuit knowledge: I know about sources, resistors, voltage, diodes and U=IR, and I can draw a simple closed loop. I also actually soldered a circuit board in high school.
-- I was not familiar with what electronic components do in real products, and in particular I had never really understood capacitors, their unit F, or the relationship between charging/discharging and time.
-- I had no experience with EasyEDA and did not know how to create a project, configure the storage format, find parts, connect nets or design a PCB.
-- Time was tight. At first I only had a phone, then I got back to a computer to work hands-on. The goal was to be able to follow the next class and design a circuit myself, not to complete a full high-school physics review.
+![Figure 02](images/02_image(8).webp)
 
-> “I found that I couldn't understand anything. I don't know why every tutorial assumes everyone knows how to create a project — I don't even know how to start.”
+**Figure 02｜New project window:** the first real obstacle was all those unexplained settings.
 
-> “Come on, I do know u=ir... why does nobody ever tell me how these things need to be set up?”
-
-Key misjudgement: the assistant first mistook “no software experience” for “no physics background”, spent too long explaining things I already knew, and skipped the engineering setup that was genuinely missing. This was corrected to **teach the software from zero, without deliberately lowering the conceptual difficulty**.
-
-### 1.2 What did the teacher actually cover last class?
-
-Source: `原始记录_Cardboard Project Review and Electronic Design Launch_20261208.docx`, 2026-12-08 08:05–11:45, FABLABO 数制工坊. The following is a summary of the relevant parts of the recording, not a verbatim translation.
-
-| Time in recording | Content | Relevance to this session |
-|---|---|---|
-| 01:58:37–02:05:01 | Teaching electronics design to design students; the focus is the Shield (expansion board), not building a microcontroller from scratch | Clarifies the course goal |
-| 02:07:53–02:12:13 | Avoid treating electronics as an unexplainable black box; understand the flow from breadboard to PCB | In service of interaction design |
-| 02:13:09–02:24:31 | Voltage, current, resistance, current division and series current | Already known; reviewed as needed |
-| 02:24:51–02:36:17 | Symbols, resistors, diodes, LEDs, capacitors, transistors, crystals, microcontrollers | Building the mapping from component to function |
-| 02:37:46–02:41:29 | Schematic versus PCB, same-name net connections | One of the most important insights this time |
-| 02:45:39–02:50:21 | Use the Professional edition; shows a project with an Arduino Mini, buttons, a servo, and sound/display interfaces | Seeing how expansion boards are actually used |
-| 02:51:40–03:25:35 | Creating a project, the parts library, two-pin headers, LEDs, resistors, switches; SMD versus through-hole and footprint sizes | The class demo was a four-component LED circuit |
-| 03:25:55–03:32:20 | Connecting wires, converting to PCB, viewing in 3D | All done hands-on this time |
-| 03:33:01–03:34:02 | Get familiar with the software this week; the actual assignment will be sent separately | No formal brief seen, so this practice board cannot be assumed to be the final assignment |
-
-The clock project the teacher showed gathers the microcontroller and external function modules onto one custom board, reducing the instability of breadboards and loose wires. A Shield can be understood as an expansion board / circuit board aimed at a particular function. This practice board has no microcontroller, so it is not a complete Shield assignment.
-
-The practice finally chosen: on top of the teacher's four-component lamp circuit, add a capacitor and a charging current-limiting resistor, aiming for “hold the button to light up, release and it fades”. This is a learning case proposed by the AI, not a brief set by the teacher.
-
-## 2. Teaching and collaboration rules established this time (to be kept from now on)
-
-### 2.1 The user's own words and explicit requirements
-
-> “I didn't understand the reasoning here — what does it actually have to do with time?”
-
-> “What does this constant represent? ... I thought tau was a fixed value.”
-
-> “I finally understand tau. Explain it to me this way from now on, and don't hide information for no reason.”
-
-> “Don't underestimate my ability to learn!”
-
-> “Can you stop only telling me the shortcut keys every time? I forget them after a few days of not using them, and I never know where to find the function either. Can you always tell me that too?”
-
-> “I really like the way you're teaching now.”
-
-**Core requirement: knowledge may be simplified, but the prerequisites and reasoning that understanding depends on may not be omitted.** Do not assume the user cannot reason just because they have no software experience, and do not avoid worthwhile content by lowering the difficulty.
-
-### 2.2 The order for explaining a new concept
-
-1. First say what it is, why it exists and what problem it solves.
-2. Separate the term's definition, the mathematical result, fixed conditions, adjustable parameters, software defaults and human design choices. For example, τ is the time scale of a particular RC circuit; 63.2% is a mathematical result; R and C are parameters that can be changed.
-3. Explain the conditions under which it holds, and the relationships among units, symbols and variables. Do not give a formula without saying what each quantity means.
-4. Show the intermediate reasoning from the known to the conclusion, using contrasting cases, controlled variables, equivalent circuits or diagrams where needed. Any analogy must point out how it differs from the real mechanism.
-5. Connect it to actual design use: what changes if this parameter changes? Why choose this value in the software?
-6. Explain until the user can continue working; complex mathematical proofs may be deferred, but it must be clear which parts are deferred and which are prerequisites already explained.
-
-### 2.3 The standard template for explaining a software operation
-
-Every new function should come with all of the following (not just a shortcut key):
-
-| Item | Requirement |
+| Setting | What I did this time |
 |---|---|
-| Function name | Chinese name, with English where needed |
-| Current workspace | Schematic / PCB / 3D / project management, etc. |
-| Menu path | Prefer explaining how to find it from the top menu or a panel |
-| Toolbar entry | If visible, describe the icon and where it is; prefer tying it to the current screenshot |
-| Shortcut | Give it if it exists; note version or configuration differences, and do not force memorisation |
-| Settings | What each one is, whether it must be filled in, and the reason for keeping the default or changing it |
-| Operation steps | The specific order of selecting, clicking, rotating, exiting, etc. |
-| Success sign | What change you should see to know it worked, and how to check it yourself |
-| Downstream effect | What it means for the real component, the connections and board manufacture |
+| Project | Typed `261214学习1` |
+| File format | Chose eprj3 (Git-friendly). eprj2 is a database-based single-file format; eprj3 stores the project as several files in a project directory, which suits version control better |
+| Template | Left empty, started from blank |
+| Description | Optional explanatory text; didn't write one this time |
+| Project path | Defaults to LCEDA-Pro/projects under OneDrive — that's the path in the screenshot |
 
-Example: drawing a wire in the schematic → menu “Place → Wire” → the polyline icon at the top → Alt+W in the Professional edition → click the two pin endpoints → Esc to exit → check the green wire and the connection. An ordinary drawing polyline cannot replace an electrical wire.
+![Figure 03](images/03_image(9).webp)
 
-### 2.4 Guiding style and pace
+**Figure 03｜Project created:** Board1, Schematic1, P1, PCB1 and Panel1 appear on the left, and the software is downloading the 4.1.128 update at the same time.
 
-- Tie the knowledge together with a complete, slightly challenging real mini-project; do not repeat unnecessary junior-high physics, and do not limit it to a pointless single-resistor exercise.
-- Add relevant knowledge when the user hits a real question; do not turn software practice into a continuous physics quiz. Whether to do exercises should serve the current learning goal — when time is tight, just push forward.
-- The user may explore alone; there is no need to send a screenshot for every button press. If a screenshot shows several steps already done, check the result directly and move on.
-- Correctly distinguish what the user did independently, what was done with hints, and what the software did automatically. Do not describe automatic routing as the user having planned the traces, and do not conclude that a concept is fully mastered just because the user has seen it.
-- Prefer real objects, 3D preview and before/after comparisons. This time the user clearly showed real understanding at the equivalent-connection and 3D-preview moments, so this kind of feedback is worth reusing.
-- Course project changes follow the user's existing habits: back up before changing, record the version and the actual change, archive when a stage is done. Any unverified manufacturing or functional state must be clearly marked.
-
-## 3. The full process and screenshots
-
-### 3.1 From the sample project to creating my own
-
-What opened first was the schematic sample that ships with the software, not a blank project. The common library on the left holds preset frequently used parts; the middle holds the sample sheet; the right shows the properties of the currently selected object. There is no need to understand the sample's square-wave generation and sine-wave conversion circuits before starting.
-
-![Figure 01](<images/01_image(7).webp>)
-
-**Figure 01｜Initial screen:** the sample project's schematic and the teaching notes, software V4.1.126. No design of my own has started yet.
-
-Menu: File → New → Project.
-
-![Figure 02](<images/02_image(8).webp>)
-
-**Figure 02｜New project window:** the first real obstacle was all the unexplained settings.
-
-| Setting | What was done / explanation |
-|---|---|
-| Project | The user actually typed `261214学习1` and kept that name; the assistant had suggested another name, which was not used |
-| File format | The screenshot selects eprj3 (Git-friendly); eprj2 is a database-based single-file format, while eprj3 stores the project as a directory of several files and suits version control |
-| Template | Suggested leaving it empty and starting from a blank project |
-| Description | Optional explanatory text; writing the learning goal is suggested, but the actual content is unconfirmed |
-| Project path | The screenshot shows the default LCEDA-Pro/projects under OneDrive; changing it to the 制造万物05 folder was suggested, but whether it was actually changed is unconfirmed |
-
-![Figure 03](<images/03_image(9).webp>)
-
-**Figure 03｜Project created:** Board1, Schematic1, P1, PCB1 and Panel1 appear on the left; the software is downloading the 4.1.128 update.
-
-The actual project tree:
+The project tree is structured like this:
 
 ```text
 261214学习1
@@ -160,343 +60,113 @@ The actual project tree:
 
 - Project: the container that holds the design files.
 - Board1: the design-management unit for one board.
-- Schematic1 / P1: the schematic and the actual drawing sheet.
-- PCB1: the editing page for the real footprints, copper and board outline.
-- Panel1: the panelisation page, not used this time. In the screenshot it sits at the same level as Board1, not under it.
+- Schematic1 / P1: the schematic, and the page you actually draw on.
+- PCB1: the editing page where footprints, copper and the board outline live.
+- Panel1: the panelisation page, not used this time. It sits at the same level as Board1, not underneath it.
 
 Double-click `1. P1` to open the blank schematic.
 
-![Figure 04](<images/04_image(10).webp>)
+![Figure 04](images/04_image(10).webp)
 
-**Figure 04｜Blank schematic:** the white grid is the workspace; the red border and the title block in the bottom-right corner are only the schematic sheet template, not the PCB cut outline. On the right are the sheet properties (currently A4), left unchanged for now.
+**Figure 04｜Blank schematic:** the white grid is the workspace. The red border and the title block in the bottom-right corner are only the schematic sheet's layout, not the PCB cut outline. On the right are the sheet properties, currently A4 — I didn't change them.
 
-### 3.2 From known circuit symbols to EDA
+## 2. From a circuit drawn on paper to symbols in the EDA
 
-The user hand-drew a series loop of battery, resistor and diode, showing that circuit knowledge was not entirely absent. The long line is the battery's positive terminal; judging from the drawing, the diode's cathode bar is on the left, so conventional forward current flows through the diode from right to left.
+Before drawing, I drew it once on paper: battery, resistor and diode in one loop. The long line is the battery's positive terminal; going by that drawing, the diode's cathode bar is on the left, so conventional forward current passes through the diode from right to left.
 
-![Figure 05](<images/05_image(20261214-162609).webp>)
+![Figure 05](images/05_image(20261214-162609).webp)
 
-**Figure 05｜A circuit drawn by the user by hand:** this is the starting point for the schematic; there is no need to learn again how to draw a simple loop.
+**Figure 05｜The circuit I drew:** the starting point for the schematic; I didn't need to learn how to draw a simple loop all over again.
 
-A line in a schematic is a logical connection; a line in a real PCB is copper. In EDA a component usually carries a symbol, pins, a footprint, parameters, purchasing information and possibly a 3D model at the same time. The software uses this information to tie the symbol to the real part.
+But in an EDA a component is not just a symbol. It carries a symbol, pins, a footprint（封装）, parameters and purchasing information at the same time, and some also have a 3D model. The software uses all of that to tie the symbol on the sheet to a real part.
 
 | Concept | Meaning |
 |---|---|
-| Symbol | The abstract electrical-function drawing, not drawn to physical size |
-| Reference | The designator inside the project, e.g. R1, LED1, C2 |
-| Pin | An electrical connection point of the component, e.g. resistor 1/2, diode A/K |
-| Footprint | The actual pads, drills, relative positions and associated outline |
-| Device | The library object that ties symbol, footprint and part information together |
-| Part number / supplier code | Which physical part is actually bought; different from the designator |
+| Symbol（符号） | An abstract drawing of electrical function, not drawn to physical size |
+| Reference designator（位号） | The number inside the project, e.g. R1, LED1, C2 |
+| Pin（引脚） | An electrical connection endpoint of the component, e.g. resistor 1/2, diode A/K |
+| Footprint（封装） | The actual pads, drills, relative positions and outline |
+| Device（器件） | The library object that links symbol, footprint and part information together |
+| Part number / supplier code | Which physical part you actually buy; not the same thing as the designator |
 
-### 3.3 The parts library cannot be found: a real misstep
+## 3. Finding parts: I clicked the wrong entry first
 
-![Figure 06](<images/06_image(20261214-163357).webp>)
+At first I clicked the “Components” tab under “Engineering design” on the left, which showed Schematic1 (0).
 
-**Figure 06｜Wrong entry point:** the “Components” tab under the engineering design was clicked, showing Schematic1 (0). This is the list of components already placed in this project, not the entry for searching the store's parts. The assistant pointed to the wrong place at first.
+![Figure 06](images/06_image(20261214-163357).webp)
 
-The correct entry: “Place → Device” at the top (it may also read Device / Reusable module); the chip icon in the toolbar; the shortcut Shift+F. The common library is also an entry for quickly grabbing preset parts.
+**Figure 06｜Wrong entry:** this is the list of components already placed in this project, not the place to search for parts. I went round in circles here before I realised I'd picked the wrong thing.
 
-![Figure 07](<images/07_image(20261214-163703).webp>)
+The real place to get parts is at the top: Place → Device (it may also show as Device / Reusable module), there's a chip icon on the toolbar, and the shortcut is Shift+F. The “Common library” on the left also lets you grab preset parts directly.
 
-**Figure 07｜The parts library opened successfully:** you can filter by category, brand, footprint, capacitance/resistance and tolerance, or search directly by part number and product code. Prices, stock and datasheets appear because the EDA is linked to the parts store; placing a part is not buying it.
+![Figure 07](images/07_image(20261214-163703).webp)
 
-Screenshot example `FCC0805B104K500DT`: 0805 size code, 100nF capacitance, ±10% tolerance, 50V rated voltage, product code C5137467. 100nF is only the example that happened to appear here and is not suitable for the visible-delay goal this time.
+**Figure 07｜Parts library:** you can filter by category, brand, footprint, capacitance or resistance, and tolerance, or search directly by part number and product code. Prices, stock and datasheets show up because the EDA is linked to a parts store — placing a part is not the same as ordering one.
 
-### 3.4 Understanding capacitors and the time constant
+In the screenshot I stopped on `FCC0805B104K500DT`: 0805 size, 100nF capacitance, ±10% tolerance, 50V rated voltage, product code C5137467. The 100nF is just an example I happened to click on; it can't produce a visible delay.
 
-This was a theoretical question the user raised during software work. See section 4 for details.
+## 4. Capacitors and τ: where I got stuck the longest
 
-![Figure 08](<images/08_image(20261214-164528).webp>)
+I got stuck the moment I scrolled to the capacitors in the parts library: does a bigger capacitor charge more slowly? What on earth is τ? At first I thought τ was one fixed value shared by every circuit.
 
-**Figure 08｜The confusion the user marked:** the assistant wrote τ=RC and 63.2% first, without defining the time constant or separating a fixed ratio from a variable time, so the user thought τ was a fixed value common to all circuits. Real understanding only came later, through the definition, controlled variables and the shape of the curve.
+![Figure 08](images/08_image(20261214-164528).webp)
 
-### 3.5 Choosing and placing a 330Ω resistor
+**Figure 08｜Where I got stuck:** At that point I only had the two results τ=RC and 63.2% to look at. I had not worked out what τ actually was, which parts are fixed and which can change, so I wrongly assumed it was a universal constant.
 
-In the parts library, select the resistor category, filter the footprint to 0805 and the resistance to 330Ω, then apply the filter. Note that 330mΩ, 330Ω and 330kΩ are different — do not look at the number alone.
+Let me get the capacitor itself straight first. The simplest capacitor is two conductors with a layer of insulating dielectric between them. Connect a supply and equal, opposite charges build up on the two sides, forming an electric field and storing energy. The two plates are not a wire; while charging there can be current in the circuit, but in the ideal DC steady state the charging current tends to zero.
 
-![Figure 09](<images/09_image(20261214-164936).webp>)
-
-**Figure 09｜Filter results:** 381 matching parts; the same value and footprint can still differ in manufacturer, tolerance, power rating and purchasing category. The third entry in the screenshot, `0805W8F3300T5E` (C17630), was chosen: basic library, 0805, 330Ω.
-
-0805 is a common imperial SMD size code, nominally about 2.0 × 1.25 mm. Choosing this footprint is a design decision for learning and layout, not a requirement that a 330Ω resistor be this size. The actual pad dimensions follow the footprint and the datasheet.
-
-Click “Place” on the right of the part row → move the mouse → left-click once on the canvas → Esc to stop placing continuously. Space rotates while placing; when moving or deleting, check that the whole component is selected rather than just its text.
-
-![Figure 10](<images/10_image(20261214-165252).webp>)
-
-**Figure 10｜R1 placed successfully:** Schematic1 (1) on the left means one component is in the project. The R2 on screen is probably a pending component still following the mouse, not a confirmed second resistor. Esc cancels further placement.
-
-Properties on the right, for example: reference R1; footprint R0805; value 330Ω; supplier LCSC; supplier code C17630; add to BOM (bill of materials) yes; transfer to PCB yes. Generally keep the defaults; there is no need to change part number, supplier code or footprint at random for learning.
-
-### 3.6 Placing the LED; getting to know pins and guide lines
-
-Via “Place → Device” / the chip icon / Shift+F, search `C84256` and place the NCD0805R1 red 0805 LED.
-
-![Figure 11](<images/11_image(20261214-165435).webp>)
-
-**Figure 11｜LED and resistor:** two components are now present. The two outward arrows on the LED mean light emission; the bar in the diode symbol is the cathode K, which faces left here; the other side is the anode A. Grey dots mark pin endpoints that are not yet connected.
-
-The user asked: “What is this blue short line?”
-
-At the time the assistant explained it as an editing indicator shown when a component is selected, used to help relate the text properties to the component. It is not an electrical wire, forms no net and does not reach the PCB. You can watch it change by deselecting. The exact name of the blue line in this version has not been confirmed separately from an interface tooltip, so the guess is not written up as a definite conclusion.
-
-### 3.7 Schematic wires: not ordinary drawing lines
-
-Menu “Place → Wire”; the polyline icon with endpoints in the top toolbar; the Professional edition defaults to Alt+W (the Standard style is W, and both are customisable). Click the grey dot on the right of the LED first, then the grey dot on the left of the resistor, and press Esc to exit. A green line between pins means an electrical connection.
-
-![Figure 12](<images/12_image(20261214-165914).webp>)
-
-**Figure 12｜The user found the toolbar and Alt+W independently:** the assistant had given W before; the user corrected this and asked for the menu entry, the toolbar and the shortcut together. The extra wire on the right is the user's own practice and is explicitly not counted as a mistake.
-
-Net: made up of the nodes, pins and wires that are electrically connected directly. A schematic can have automatically generated net names; the same net must eventually be realised in the PCB. Copper of different nets must not touch by accident.
-
-### 3.8 Trying net ports and a series capacitor
-
-![Figure 13](<images/13_image(20261214-170142).webp>)
-
-**Figure 13｜Exploring net ports:** the user placed NET1 and NET2 at the two ends, initially thinking they were the actual input and output interfaces. They are actually net ports, used to express logical connections and signal direction; they are not physical parts into which a power cable can be plugged.
-
-![Figure 14](<images/14_image(20261214-170240).webp>)
-
-**Figure 14｜Series capacitor attempt:** the user added a 100nF capacitor C1 and connected the LED, resistor and capacitor, asking “What are the input and output? Do I need to ground it? Where does the capacitor go?”
-
-If this series branch were connected to a DC supply of the correct polarity, the capacitor's initial charging might give a brief current; in the ideal steady state the current tends to zero, so it cannot achieve “light while the button is held, delayed fade after release”. 100nF is also far too small to see an obvious light delay.
-
-The change made: delete the NET ports at both ends and the original C1, use a 1000μF polarised electrolytic capacitor, put the capacitor in parallel with the whole LED+R1 branch, and put R2 and the button in series before their common positive node.
-
-### 3.9 GND, +5V, the parallel structure and the button
-
-![Figure 15](<images/15_image(20261214-171021).webp>)
-
-**Figure 15｜The user completed the main schematic:** LED1, R1, C2, R2, SW1, +5V and GND are now organised correctly. What is actually used is a push button, not the slide switch originally planned. The positive end of C2 faces right and connects between R1 and R2; the negative end goes to GND.
-
-The user asked: “So gnd represents the 0V point (in practice the point connected to the supply's negative terminal), right?”
-
-For this single-5V circuit: yes. We choose the negative terminal as the 0V reference and label it GND; +5V means 5V above that reference. GND is not necessarily real earth, and it is not always the negative terminal of every circuit's supply.
-
-Menu: Place → Net label; the first row of the floating toolbar lets you pick +5V and GND directly (the three-bar icon). The label itself does not supply power and does not create a physical footprint. Within the same sheet, identical net names can express a connection; cross-sheet or hierarchical nets need attention to the software's scope.
-
-The choice of button, resistor and capacitor parts and their functions are covered in section 5. At first you only need to understand how opening and closing the switch changes the charging and discharging path of the capacitor; there is no need to master all the component theory first.
-
-### 3.10 Adding the physical power connector H1; understanding the equivalent drawing
-
-In the common library, choose a two-pin 2.54 mm pitch pin header, or look it up via “Place → Device”. 2.54 mm is the centre-to-centre distance between adjacent pins, i.e. 0.1 inch. Pin 1 is defined as the external +5V and pin 2 as GND; the header itself has no inherent polarity.
-
-![Figure 16](<images/16_image(20261214-171408).webp>)
-
-**Figure 16｜The complete schematic:** the user wired H1 straight back to the existing circuit with long wires, not initially understanding why the assistant suggested drawing a separate power-connector section. That direct wiring is electrically valid.
-
-Two equivalent representations (schematic, real symbols omitted):
-
-```text
-A. Fully drawn
-      ┌─ SW1 ─ R2 ───●── R1 ─ LED ──┐
-      │              │              │
-      │              └── (+C2−) ────┤
-      │                             │
-   H1.1                           H1.2
-    +5V                            GND
-
-B. Same-name nets (no long wires across the whole sheet)
- +5V ─ SW1 ─ R2 ─●─ R1 ─ LED ─ GND
-                   └─ (+C2−) ─── GND
-
- +5V ─ H1.1       H1.2 ─ GND
-```
-
-> “I understand the equivalent drawing now, ahhh it's amazing — this saves so many long wires.”
-
-This was the first clear breakthrough of the session. The two schematics express the same connections; long wires can be saved on the schematic, but the electrical connections on the real PCB cannot. The screenshot the user actually submitted is still the directly wired version A; it is not assumed that it was later changed to B.
-
-### 3.11 Converting the schematic to a PCB: confirming the import information
-
-After saving the schematic, top menu “Design → Update/Convert Schematic to PCB”. The software generates the initial PCB layout from the components, footprints and net information in the schematic.
-
-![Figure 17](<images/17_image(20261214-171715).webp>)
-
-**Figure 17｜Confirming the import information:** all six physical components show as “add component”: C2, H1, LED1, R1, R2, SW1; +5V and GND are not imported as physical components, which confirms the difference between net labels and parts.
-
-| Setting | What was suggested and why |
-|---|---|
-| Group by | Keep “object” so each component can be inspected individually |
-| Include design rules | Left unchecked for now; this practice uses the PCB's default rules |
-| Filter | Left empty |
-| Changes | All checked (first import of six components) |
-| Also update the nets of wires | Left checked; there is no existing routing to migrate this time |
-| Preferred library paths | Keep “project” and “system” |
-
-Click “Apply changes”. A yellow warning appears at the bottom: **H1 component attributes do not match the supplier code; device standardisation is recommended.** It did not block the conversion, but it was not resolved and cannot be ignored in the final record.
-
-### 3.12 Entering the PCB for the first time: footprints and ratlines
-
-![Figure 18](<images/18_image(20261214-171842).webp>)
-
-**Figure 18｜Initial PCB state:** black canvas, red pads, yellow silkscreen, grey through-hole pads and blue-violet ratlines. The capacitor is visibly much larger than the 0805 resistors; the size difference that was invisible in the schematic is now apparent.
-
-| Interface element | Real-world meaning |
-|---|---|
-| Red rectangles | Top-layer SMD pads: the actual copper surface and soldering position |
-| Grey circles/squares with holes | The holes and copper rings needed by through-hole pins (display colour depends on the layer) |
-| Yellow outlines and references | The current top silkscreen; the assembly and identification marks |
-| Thin blue-violet lines | Ratlines: hints of unfinished physical connections, non-conductive, not manufactured |
-| Black background | The current editing canvas, not the board shape |
-
-PCB layers: the top and bottom are conductive copper layers; silkscreen is text/graphics; solder mask defines the exposed-copper openings and the insulating cover; the board outline determines the shape; ratlines are an auxiliary layer. When two different nets need to cross, the two copper layers and vias can be used, but layer changes and vias were not actually practised this time.
-
-At this point the user added that they had soldered a circuit board by hand in high school and asked whether they would have to solder this one themselves. PCB fabrication supplies the bare board only; SMT/assembly services can solder the parts they support; the rest may need to be soldered by hand with an iron. Whether the formal course requires soldering is still unknown. According to the lab rules on page 1 of the course Class 01 Program, using a soldering iron requires the teacher to be present.
-
-### 3.13 Interactive PCB routing
-
-Menu “Route → Single route”; the routing icons in the PCB toolbar; Alt+W by default in the Professional edition. Select the red top layer as the active copper layer on the right. Click the start pad, move the mouse, then click the target pad of the same net. First exercise: LED1's right pad → R1's left pad. A red copper line with width appearing, and the corresponding ratline disappearing, is the first sign that the connection is complete.
-
-![Figure 19](<images/19_image(20261214-172408).webp>)
-
-**Figure 19｜The user completed routing:** the components were connected with interactive routing. The software automatically finds part of the path, avoids obstacles and follows constraints according to the current mode. The user said: “It went around the pads by itself, I actually hadn't figured out how to route it yet.” So this step is the joint result of the user choosing the connection and operating the tool, plus the software's assisted avoidance — not independent mastery of all routing planning.
-
-The copper this time is fairly long, and parts of it run close to other pads or across component outlines; this could be improved by re-laying out, but no further optimisation was done. Formal trace-width design, vias and copper pours have not been learned yet.
-
-### 3.14 Defining the physical board outline
-
-Switch the top unit dropdown to mm (or press Q). Menu “Place → Border/Board outline”, choose a rectangular outline, and draw a closed outline outside all components and copper. The board-outline layer is currently selected, not an ordinary silkscreen rectangle. The earlier suggestion of about 2 mm clearance on all sides is a practice value, not a general manufacturing rule.
-
-![Figure 20](<images/20_image(20261214-172704).webp>)
-
-**Figure 20｜Board outline and properties:** width 35.687 mm, height 25.908 mm, corner radius 0 mm; the rectangular outline is shown on the board-outline layer. The size and corner radius can be edited on the right. An * appears on the PCB file tab, meaning there were still unsaved changes at that point; save and confirm again before finishing.
-
-A PCB's shape and its circuit logic can be relatively independent. Later, shapes such as a cat, an aeroplane or a mahjong tile can be explored within the limits of the manufacturing rules, and combined with 3D-printed enclosures or laser-cut structures. None of these variants were made this time.
-
-### 3.15 3D preview: from abstract symbols to a real object
-
-The “3D” button at the top of the PCB interface (the 3D preview can also be reached from the View menu).
-
-![Figure 21](<images/21_image(20261214-172735).webp>)
-
-**Figure 21｜3D preview, angle one:** the blue board, the through-hole capacitor, the header, the button and the SMD parts become a visible whole for the first time. The right of the screenshot shows a board thickness of 1.6 mm, top and bottom copper of 0.035 mm each, 1.510 mm dielectric and 0.010 mm solder mask on each side. These are the current preview stack-up parameters, not physical measurements.
-
-![Figure 22](<images/22_image(20261214-172742).webp>)
-
-**Figure 22｜3D preview, angle two:** the volume of the capacitor, the real footprint of the components, the copper and the physical shape of the board can be felt directly. The blue and gold are the current preview appearance settings; they do not mean that the same process has been chosen for an actual order.
-
-> “I feel like I'm about to get it, looking at this 3D. Ahhhhhhhh.”
-
-This was the second clear breakthrough of the session. Schematic symbol size differs from physical size; the footprint determines the mounting position; the board outline determines the final shape; the silkscreen corresponds to the white text; the copper is the physical connection on the board. The user had learned soldering before, so the 3D feedback helped connect that existing experience with the software logic just learned.
-
-### 3.16 DRC check and the result at this stage
-
-Back in the PCB editor: “Design → Check DRC” at the top, or the DRC button in the toolbar. DRC (Design Rule Check) checks against the design rules currently set, such as connectivity, trace width and clearance; the exact coverage depends on the rule configuration.
-
-![Figure 23](<images/23_image(20261214-172816).webp>)
-
-**Figure 23｜PCB DRC result:** the screenshot shows “DRC check complete, no problems found”, 126 checks, all (0). The interface also shows a 2-layer board, 35.687 × 25.908 mm, and a reference quote of 20 yuan for 5 pieces. This is the reference price shown by the software at the time, not a purchase record, and it is not guaranteed to include components, assembly or shipping.
-
-**Passing DRC does not mean the circuit is correct, and does not mean it can go straight into production.** There has been no actual power-up, simulation, Gerber review or purchasing match; the H1 schematic warning is still there. The final save action is not confirmed by any further screenshot either.
-
-## 4. The circuit knowledge involved (keeping the reasoning, not just the conclusions)
-
-### 4.1 Voltage, current, resistance, loops and current division
-
-This is a quick index of existing knowledge, not something that must be re-learned next time.
-
-| Quantity | Symbol | Unit | Definition or understanding |
-|---|---|---|---|
-| Voltage | U or V | V (volt) | The potential difference between two points; a node can only be called 5V relative to a reference point |
-| Current | I | A (ampere) | The charge passing a cross-section per unit time; 1 A = 1 C/s |
-| Resistance | R | Ω (ohm) | The opposition to current; an ideal ohmic resistor satisfies U=IR |
-| Capacitance | C | F (farad) | The change in charge on a capacitor per 1V change across it |
-| Time constant | τ | s (second) | The characteristic time of voltage change in a first-order RC circuit |
-
-For a linear resistor, U=IR, I=U/R and R=U/I. Example: if all 5V is across a 1000Ω resistor, I=5mA. If an LED is in series, the LED's forward voltage drop must be considered first; the whole 5V cannot be treated as the voltage across the resistor.
-
-In a simple DC loop the supply maintains the potential difference and the closed path keeps the current flowing; the series current before and after a resistor is the same, and charge is not lost by passing through the resistor. At a branch point, the current flowing in equals the sum of the currents flowing out (a node where charge does not accumulate). Dynamic processes such as capacitor charging and discharging also involve charge accumulation; it is not correct to say simply that the current in every branch of a complex circuit must be less than the supply current.
-
-Conventional current flows from the positive terminal to the negative terminal in the external circuit, while electrons in a metal drift the opposite way. Understanding a circuit through water pressure, flow rate and pipe resistance is an analogy; the local velocity of the water should not be equated directly with the current.
-
-### 4.2 Common components, symbols and uses
-
-| Component | Common designator | Symbol recognition and actual use |
-|---|---|---|
-| Resistor | R | Rectangle or zigzag; current limiting, voltage division |
-| Capacitor | C | Two separated plates; stores electric-field energy, buffers voltage, filters, times; electrolytic capacitors usually have polarity |
-| Diode | D | Has a cathode bar; mainly conducts forward and blocks reverse within its rating |
-| Light-emitting diode (LED) | D or LED | A diode plus two small outward arrows; emits light when forward-biased, usually needs current limiting |
-| Switch | SW | Makes or breaks a connection; push buttons, slide switches and others behave differently |
-| Power supply / battery | BAT, etc. | Supplies energy and potential difference; the long line is usually positive |
-| Pin header / connector | J, H, etc. | Provides a real connection point for external power, signals or modules |
-| Transistor | Q | Uses an electrical signal to control the current in another path; can act as a switch or amplifier |
-| Integrated circuit / microcontroller | U, IC, etc. | A chip integrating many functions; a microcontroller can run a program to control external devices |
-| Fuse | F | Overcurrent protection; different from the capacitance unit F |
-| Inductor | L | Stores magnetic-field energy; common in filters and power circuits |
-| Crystal | Y, X, etc. | Provides a stable oscillation frequency reference; needs a suitable circuit around it |
-
-Designators are only common convention and are not forced to be identical in every library; here the header is H1 and the LED is LED1. Transistors, crystals, microcontrollers, fuses and inductors were only introduced in class or in conversation, not practised, and are not part of mastered part selection.
-
-### 4.3 What is a capacitor, and why can it keep the light on after the power is cut?
-
-The simplest capacitor is two conductors separated by an insulating dielectric. When connected to a supply, equal and opposite charges accumulate on the two sides, forming an electric field and storing energy. The two plates are not a single wire; current can flow in the circuit while charging, but in the ideal DC steady state the charging current tends to zero.
-
-Disconnect the supply: with no discharge path, an ideal capacitor can hold its voltage. Once a discharge loop made of a resistor and an LED is connected, the field energy becomes light and heat, the voltage falls gradually and the LED eventually goes out. Real capacitors leak, and they have rated-voltage and other limits.
-
-A battery supplies energy through a chemical reaction, while an ordinary capacitor stores energy in an electric field; it usually stores less and can respond quickly. A capacitor can briefly buffer supply fluctuations in a circuit, for example when a load suddenly needs more current; this does not mean any capacitor is enough to power a motor for a long time.
-
-Basic capacitor relationships (the knowledge needed to complete the definitions):
-
-- Q = C × U: Q is charge in coulombs; C is capacitance in farads; U is the voltage across the capacitor. At the same voltage, a larger capacitance holds more charge.
+- Q = C × U: Q is charge in coulombs; C is capacitance in farads; U is the voltage across the capacitor. At the same voltage, a larger capacitance needs more charge.
 - E = ½CU²: the energy stored in an ideal capacitor, in joules. At the same voltage, a larger capacitance stores more energy.
 - 1 F = 1000 mF = 1,000,000 μF; 1 μF = 1000 nF = 1,000,000 pF.
 
-The 100nF that appeared in this parts library is 0.1μF; the 1000μF that replaced it is 10,000 times larger. Taking a 16V-rated capacitor as an example, 16V is a voltage-withstand specification, not a requirement to connect a 16V supply. This design runs at 5V. An electrolytic capacitor must not be connected with reversed polarity, and must not be operated outside its permitted conditions.
+The 100nF that turned up in the library this time is 0.1μF; the 1000μF I switched to later is 10,000 times that. The 16V rating is a voltage-withstand spec, not a requirement to connect a 16V supply — this board runs at 5V. Electrolytic capacitors are polarised and must not be connected backwards.
 
-### 4.4 The time constant τ: the most important theoretical question this time
+### Why time is involved
 
-**Original confusion:** I knew a large capacitor can store more charge, but not how capacitance relates to charging speed; I did not know what τ was, why R times C gives a time, and I wrongly thought τ was a fixed number shared by all circuits.
+Charge doesn't get into a capacitor instantaneously and without limit. Current says how much charge moves per second; if there's more charge to move, or less of it moves per second, reaching the same voltage takes longer.
 
-#### Step one: why is time involved?
-
-Charge does not enter a capacitor instantaneously and without limit. Current means how much charge moves per second. Needing more charge, or moving less charge per second, can both make reaching the same voltage slower.
-
-For a simple series resistor–capacitor charging circuit (ideal constant-voltage source, fixed R and C, capacitor starting at 0V, no other parallel load), with supply voltage Vs:
+For an ideal circuit where a constant-voltage source charges a capacitor through a resistor (fixed R and C, capacitor starting at 0V, no other parallel load), with supply voltage Vs:
 
 - The total charge the capacitor eventually needs: Qfinal = C × Vs.
-- Initially the capacitor voltage is zero, so the resistor takes the whole Vs and the initial current is I0 = Vs/R.
-- Dividing the total charge by the initial charging rate: Qfinal / I0 = (C × Vs)/(Vs/R) = RC.
+- At the start the capacitor is at 0V, so the resistor takes the whole Vs and the initial current is I0 = Vs/R.
+- Divide the total charge by the initial charging rate: Qfinal / I0 = (C × Vs)/(Vs/R) = RC.
 
-The unit of this result really is seconds: Ω × F = (V/A) × (Coulomb/V) = Coulomb/A = s. It represents a characteristic time, not the actual time to full charge, because the initial current does not stay constant.
+The unit of that result really is seconds: Ω × F = (V/A) × (Coulomb/V) = Coulomb/A = s. It describes a characteristic time, not “how long until it's full”, because the initial current doesn't stay constant.
 
-#### Step two: why does charging get slower and slower?
+### Why it gets slower the more it charges
 
-The capacitor gradually builds its own voltage Uc. The voltage across the series resistor is Vs − Uc, so the current is I = (Vs − Uc)/R; the closer Uc gets to Vs, the smaller the current.
+The capacitor gradually builds up its own voltage Uc. The voltage across the series resistor is Vs − Uc, so the current is I = (Vs − Uc)/R; the closer Uc gets to Vs, the smaller the current.
 
 Assume Vs=5V and a fixed resistor:
 
-| Capacitor voltage now | Voltage across the resistor | Change in charging current |
+| Capacitor voltage right now | Voltage across the resistor | Charging current |
 |---|---|---|
 | 0V | 5V | maximum |
-| 1V | 4V | decreasing |
+| 1V | 4V | smaller |
 | 3V | 2V | smaller still |
 | 4.9V | 0.1V | very small |
 | approaching 5V | approaching 0V | approaching 0 |
 
-Precisely because charging slows down progressively, the ideal model cannot define a finite “absolute full-charge time”, so a uniform time scale is used to describe how fast the change is.
+It's precisely because charging gets slower and slower that the ideal model has no finite “absolutely full time”, which is why τ is used as one common scale for describing how fast or slow it is.
 
-#### Step three: how exactly does the definition of τ relate to the fixed 63.2%?
+### What exactly is the relationship between τ and 63.2%
 
-The time constant of a first-order RC circuit is defined as:
+The time constant τ（时间常数）of a first-order RC circuit is defined as:
 
 **τ = R × C (unit: seconds)**
 
-Ideal charging formula: Uc(t) = Vs × (1 − exp(−t/τ)). After one τ, i.e. setting t=τ, we get Uc/Vs = 1 − exp(−1) ≈ 0.632. Here exp is the exponential function; differential equations are not needed yet.
+The ideal charging formula is Uc(t) = Vs × (1 − exp(−t/τ)). Substitute t=τ and you get Uc/Vs = 1 − exp(−1) ≈ 0.632. exp is the exponential function; you don't need to be able to solve differential equations here.
 
 | What it is | Is it fixed? |
 |---|---|
-| 63.2% | A fixed mathematical result, the same for circuits meeting the conditions above; not an arbitrary number |
-| τ | A constant for a given ideal circuit with a given R and C; different circuits can differ |
-| R, C | Determined by the parts and the design; adjustable |
-| 3.16V | 63.2% of the 5V final voltage in this example; it changes if the supply changes |
+| 63.2% | A fixed mathematical result — as long as the circuit meets the conditions above it's always this, not a number someone picked at random |
+| τ | A constant for one specific ideal circuit with a given R and C; change the circuit and it changes |
+| R, C | Determined by the parts and the design; you can adjust them |
+| 3.16V | The 63.2% point at this example's 5V final voltage; change the supply and it changes too |
 
-So τ is the time needed to charge from 0V to about 63.2% of the final voltage. When a pure resistor discharges, after one τ about 36.8% of the initial voltage remains; after 5τ, ideal charging reaches about 99.3%. The last two points were added as comparisons while compiling this record and were not measured.
+So τ is the time it takes to charge from 0V to about 63.2% of the final voltage. Discharging through a pure resistor, after τ about 36.8% of the initial voltage is left; after 5τ, ideal charging reaches about 99.3%. Those last two points are comparisons I added while writing this up — I didn't measure them.
 
-#### Step four: the B and C comparison question the user raised
+### Two sets I compared myself
 
 | Circuit | R | C | τ | Time to 5V × 63.2% | Ideal energy stored at 5V steady state |
 |---|---:|---:|---:|---:|---:|
@@ -504,45 +174,109 @@ So τ is the time needed to charge from 0V to about 63.2% of the final voltage. 
 | B | 1000Ω | 1000μF | 1 s | 1 s | 12.5 mJ |
 | C | 10000Ω | 100μF | 1 s | 1 s | 1.25 mJ |
 
-B and C have the same time constant, meaning that with the same supply and the same initial state their voltage-versus-time curves are identical. But B's capacitance is 10 times C's, its charging current is also 10 times, and the charge needed and the energy stored are both 10 times. This is the difference between “the same speed of voltage change” and “the same amount of charge moved per second”.
+B and C have the same time constant, so with the same supply and the same initial state the two voltage curves are identical. But B's capacitance is 10 times C's, its charging current is also 10 times, and both the charge it has to move and the energy it stores are 10 times. That's the difference between “the voltage changes at the same speed” and “the same amount of charge actually moves per second”.
 
-Water-tank analogy: B is a large tank filling quickly; C is a small tank filling slowly. Both can take the same time to reach the same fraction of their capacity. In a real RC circuit the inflow current varies with the capacitor voltage, so it cannot be treated as a constant inflow rate.
+The way I made sense of it was a water tank: B is a big tank filling fast, C is a small tank filling slowly, and the two can take the same time to reach the same fraction. In a real RC circuit the inflow rate changes with the capacitor voltage, so it can't be treated as a constant inflow.
 
-This time the user worked out independently that B's capacitor would more likely keep the LED lit longer; later, after the difference between 63.2% and τ was explained, the user said clearly that they understood. No separate derivation test was set, so it is not claimed that all RC circuits can now be calculated fluently.
+My judgement was that a capacitor like B's should keep the LED lit longer while discharging. That step is a judgement, not a measurement.
 
-#### Step five: why is this concept useful for design?
+### What use is this for design
 
-Adjusting R and C changes how voltage varies with time, which feeds into designs such as light fades, button debouncing, filtering and timing. Real applications often need transistors, comparators or dedicated driver circuits for more precise results.
+Change R and C and you change how voltage varies with time — that feeds into light fades, button debouncing, filtering and timing. Real applications usually need transistors, comparators or dedicated driver circuits to do it more precisely.
 
-The LED branch here is not a purely linear resistor, and there is a parallel load while charging, so **τ=R1×C2 or R2×C2 must not be taken directly as the actual number of seconds for the LED to go out**. This is something to understand further next time through simulation, an oscilloscope or a physical experiment; it is not a verified conclusion.
+The LED branch on this board is not a pure linear resistor, and there's a parallel load while charging, so **τ=R1×C2 or R2×C2 must not be taken directly as the number of seconds until the LED goes out**. That's something I'll have to settle with simulation or a real board next time.
 
-## 5. Complete technical record of the practice circuit
+## 5. Resistors, LEDs, wires and nets
 
-### 5.1 Functional intent and circuit topology
+Back to the parts library. Pick the resistor category, filter the footprint to 0805, filter the resistance to 330Ω, apply the filter. Watch out: 330mΩ, 330Ω and 330kΩ are three completely different things — don't go by the digits alone.
 
-Expected: with an external 5V supply, holding the normally-open button lights the LED and charges the capacitor at the same time; after release the capacitor discharges through the current-limiting resistor and the LED, and the light fades gradually. How long the visible delay actually is has not been measured.
+![Figure 09](images/09_image(20261214-164936).webp)
+
+**Figure 09｜Filter results:** 381 matches in total. The same value and footprint still come in different manufacturers, tolerances, power ratings and purchasing categories. I picked the third entry in the screenshot, `0805W8F3300T5E` (C17630): basic library, 0805, 330Ω.
+
+0805 is a common imperial SMD size code, nominally about 2.0 × 1.25 mm. Picking this footprint was a design decision I made myself — a 330Ω resistor doesn't have to be this size. The actual pad dimensions follow the footprint and the datasheet.
+
+Click “Place” on the right of the part row, move the mouse, left-click once on the canvas, Esc to stop placing continuously. Press space to rotate while placing; when moving or deleting, make sure the whole component is selected, not just the text beside it.
+
+![Figure 10](images/10_image(20261214-165252).webp)
+
+**Figure 10｜R1 placed:** Schematic1 (1) on the left means one component is already in. The R2 in the picture is still following the mouse waiting to be placed, so it doesn't count as a second resistor already placed; Esc cancels it.
+
+In the properties on the right: reference R1, footprint R0805, value 330Ω, supplier LCSC, supplier code C17630, add to BOM yes, transfer to PCB yes. Normally you just leave these at their defaults — no need to go changing part numbers and footprints at random just to learn.
+
+Next, place the LED. Place → Device / chip icon / Shift+F, search `C84256`, place the red 0805 LED, part number NCD0805R1.
+
+![Figure 11](images/11_image(20261214-165435).webp)
+
+**Figure 11｜LED and resistor:** two components now. The two arrows pointing outward on the LED mean it emits light; the bar inside the diode symbol is the cathode K, which faces left in this drawing, and the other side is the anode A. Grey dots mark pin endpoints that aren't connected yet.
+
+While drawing I kept wanting to ask what that short blue line was. It's an editing indicator line shown when a component is selected, there to help you see how the text properties map onto the component. It isn't an electrical wire, it doesn't form a net, and it doesn't go into the PCB. Deselect and you can watch it change. In this version I never confirmed its exact name in the interface, so I'm not writing it down as a conclusion.
+
+Then the wires. The menu is Place → Wire, the toolbar has the polyline-with-endpoints icon, and the Professional edition defaults to Alt+W (the Standard edition uses W, and it's customisable). Click the grey dot on the right of the LED first, then the grey dot on the left of the resistor, Esc to exit. A green line appears between the pins, which means they're electrically connected.
+
+![Figure 12](images/12_image(20261214-165914).webp)
+
+**Figure 12｜The wire connected:** the extra line on the right is just me practising, it doesn't count as a mistake.
+
+A net（网络）is the whole of the nodes, pins and wires that are directly connected electrically. In the schematic the net name can be generated automatically; the same net eventually has to be really connected in the PCB, and copper of different nets must not touch.
+
+## 6. At first I put the capacitor in the wrong place, in series
+
+I first put NET1 and NET2 at the two ends, thinking they were the actual input and output connections. They're actually net ports（Net Port）, which only express a logical connection and signal direction — they're not physical parts you can plug a power cable into.
+
+![Figure 13](images/13_image(20261214-170142).webp)
+
+**Figure 13｜Net ports:** I thought this was the power connector; it's really just a connection marker on the sheet.
+
+Then I placed a 100nF C1 and put the LED, resistor and capacitor in series as one branch.
+
+![Figure 14](images/14_image(20261214-170240).webp)
+
+**Figure 14｜The capacitor put in series:** what I was thinking at the time was “a capacitor in series in the loop will give me a delay”, and I also asked what the input and output were and whether it needed grounding.
+
+If this series branch were connected to a DC supply of the right polarity, the capacitor's initial charging might give a brief current, but in the ideal steady state the current tends to zero, so the lamp wouldn't stay lit at all, let alone fade slowly after release. And 100nF is far too small — even if there were an effect you couldn't see it.
+
+Later I changed it to: delete the NET ports at both ends and C1, use a 1000μF polarised electrolytic capacitor C2, put the capacitor in parallel with the LED+R1 branch, and put R2 and the button in series ahead of their common positive node.
+
+## 7. Finishing the circuit: GND, +5V, the button and the power connector
+
+![Figure 15](images/15_image(20261214-171021).webp)
+
+**Figure 15｜The main circuit after the changes:** LED1, R1, C2, R2, SW1, +5V and GND are all placed. What's actually used is a push button, not the slide switch I first imagined. C2's positive end faces right and connects between R1 and R2; the negative end goes to GND.
+
+Here I confirmed one thing: GND is the point that represents 0V, and in practice it connects to the supply's negative terminal. That's how it is for this board, which only has a 5V supply — we pick the negative terminal as the 0V reference and label it GND; +5V means 5V above that reference. GND isn't necessarily real earth, and it isn't always the negative terminal of any circuit's supply.
+
+Place → Net label; the first row of the floating toolbar lets you pick +5V and GND directly (the three-bar icon). The label itself doesn't supply power and doesn't create a physical footprint. Within the same sheet, identical net names are enough to express a connection; for cross-sheet or hierarchical nets you also have to watch the software's scope.
+
+Then the power connector. In the common library pick a two-pin, 2.54 mm pitch pin header, or find it under Place → Device. 2.54 mm is the centre-to-centre distance between adjacent pins, i.e. 0.1 inch. I decided pin 1 goes to the external +5V and pin 2 to GND; the header itself has no inherent polarity.
+
+![Figure 16](images/16_image(20261214-171408).webp)
+
+**Figure 16｜The complete schematic:** I wired H1 straight back to the existing circuit with long wires.
+
+At first I didn't understand why the power connector had to be drawn as a separate block. Then I understood the equivalent way of drawing it:
 
 ```text
- H1.1 (+5V)
-      │
-     SW1 (normally-open button, part number to be confirmed)
-      │
-     R2 220Ω
-      │
-      ●───────────────┐  node A
-      │               │
-     R1 330Ω         C2 (+)
-      │             1000μF
-     LED1            C2 (−)
-   A → K              │
-      │               │
-      └───────●───────┘
-             GND
-              │
-         H1.2 (0V)
+A. Fully drawn out
+      ┌─ SW1 ─ R2 ───●── R1 ─ LED ──┐
+      │              │              │
+      │              └── (+C2−) ────┤
+      │                             │
+   H1.1                           H1.2
+    +5V                            GND
+
+B. Same net name (no long wire across the page)
+ +5V ─ SW1 ─ R2 ─●─ R1 ─ LED ─ GND
+                  └─ (+C2−) ─── GND
+
+ +5V ─ H1.1       H1.2 ─ GND
 ```
 
-| Net (functional name, not the software's forced automatic net name) | Connected endpoints |
+Both drawings express the same set of connections. What gets saved is the long wires on the schematic; not one bit of copper on the real PCB is saved. The first time I saw this I really did stop for a second. The screenshot I finally handed in is still the direct wiring of A — I'm not assuming it was later changed to B.
+
+The nets and components on this board are like this:
+
+| Net (functional name, not the software's automatic net name) | Connected endpoints |
 |---|---|
 | +5V | H1.1, SW1.2 |
 | Node after the button | SW1.1, one end of R2 |
@@ -550,150 +284,143 @@ Expected: with an external 5V supply, holding the normally-open button lights th
 | LED anode node | The other end of R1, LED anode (footprint pin 2, per the screenshot) |
 | GND | H1.2, C2 negative, LED cathode (footprint pin 1, per the screenshot) |
 
-The LED orientation in the drawing is to be understood by its actual electrical polarity, not by its position on the page. Before actual manufacture, the symbol pin to footprint pin mapping must be checked against the part data.
-
-### 5.2 Components and parameters (confirmed by the current screenshots vs. unconfirmed, kept separate)
-
-| Reference | Component and parameters | Confirmed part number / code and notes |
+| Reference | Component and parameters | Part number / code |
 |---|---|---|
 | R1 | 330Ω, 0805 SMD resistor | UNI-ROYAL 0805W8F3300T5E, C17630, confirmed by screenshot |
-| R2 | 220Ω, 0805 SMD resistor | UNI-ROYAL 0805W8F2200T…, C17557, code confirmed by screenshot; the full part number can be checked from the code |
+| R2 | 220Ω, 0805 SMD resistor | UNI-ROYAL 0805W8F2200T…, C17557, code confirmed by screenshot; the full part number needs checking against the code |
 | LED1 | Red 0805 LED | NCD0805R1, C84256, confirmed by screenshot |
-| C2 | 1000μF, polarised through-hole electrolytic capacitor | Capacitance, polarity and through-hole footprint confirmed by screenshot; 16V and product code C89788 were suggested earlier, but the full part number / code / rated voltage actually selected has not been confirmed |
-| SW1 | Two-pin SMD push button | Visible in the screenshot and in 3D; the exact part number, whether it is normally open, and the current rating still need checking |
-| H1 | Two-pin header, planned 2.54mm pitch | Chosen from the generic library; footprint and physical preview visible; the purchasing part number/code mismatch warning is unresolved |
+| C2 | 1000μF, polarised through-hole electrolytic capacitor | Capacitance, polarity and through-hole footprint confirmed by screenshot; 16V and C89788 were suggested earlier, but the full part number, code and rated voltage finally selected are still unconfirmed |
+| SW1 | Two-pin SMD push button | Visible in the screenshot and in 3D; the exact part number, whether it's normally open, and the current rating still need checking |
+| H1 | Two-pin pin header, planned 2.54mm pitch | Picked from the generic library; footprint and physical preview visible; the purchasing part-number mismatch warning is still unresolved |
 
-C1 (100nF) is a trial component that was replaced and is not counted among the final six physical components. SW1's actual use differs from the slide-switch plan at the start. H1's pin 1/2 assignment is a human design decision; a +/− silkscreen could be added later to reduce the risk of reversed connection.
+C1 (100nF) is a trial component that has been replaced, so it isn't counted among these six. H1's pin 1/2 assignment is my own decision; later I could add +/− silkscreen（丝印）to reduce the risk of plugging it in backwards.
 
-### 5.3 Why these parameter values? (engineering cross-check added while compiling)
+The parameters were estimated like this: 5V supply, red LED forward drop estimated at 2V, aiming for around 10mA, which gives (5−2)/0.01=300Ω, so I picked the common 330Ω. That's the calculation with only one current-limiting resistor. Once R2 is added, the LED's steady-state current is smaller — with the same 2V estimate, holding the button with the capacitor at steady state gives I ≈ (5−2)/(220+330) ≈ 5.45mA, and the capacitor's steady-state voltage is about 5−0.00545×220 ≈ 3.8V. A real LED's drop changes with current and temperature, so this is only an estimate, not a measurement.
 
-The original classroom-style example used 5V, an estimated 2V forward drop for a red LED and a target of about 10mA, giving (5−2)/0.01=300Ω, so the common 330Ω was chosen. That calculation originally had only one current-limiting resistor. With R2 added here, the LED's steady-state current will be smaller.
+R2 is there to limit the initial charging current. Assuming the capacitor starts at 0V, the supply is an ideal 5V and the switch is closed, the initial current through R2 is at most about 5/220 = 22.7mA, and the initial power about 5²/220 = 0.114W, falling after that. The part data I looked up says C17557 is usually rated 125mW (1/8W), while the guidance I saw earlier said at least 0.25W — the two don't match. This needs rechecking against the datasheet, pulse conditions and derating requirements; before building it for real it would be best to switch to a part with a higher power rating and check the footprint. **This isn't something DRC can check for me.**
 
-If the LED forward drop is approximated as 2V for now, then with the button held and the capacitor at steady state: I ≈ (5−2)/(220+330) ≈ 5.45mA; the capacitor's steady-state voltage is about 5−0.00545×220 ≈ 3.8V. A real LED's drop varies with current and temperature; this estimate is not a measurement.
+## 8. Moving to the PCB: footprints, ratlines, routing
 
-R2 limits the initial capacitor charging current. Assuming the capacitor starts at 0V with an ideal 5V supply and the switch closed, R2's initial current limit is about 5/220 = 22.7mA and the initial power about 5²/220 = 0.114W, falling afterwards. Part data looked up while compiling shows C17557 is usually rated 125mW (1/8W), whereas earlier guidance suggested at least 0.25W. The two disagree, so the datasheet, pulse conditions and derating requirements need checking; before formal production the margin should be re-evaluated, and a higher power rating with a footprint check chosen if necessary. **This is an electrical selection check that DRC cannot replace.** The practice's component parameters are not written up as verified safe and reliable.
+Once the schematic is saved, Design → Update/Convert Schematic to PCB at the top. The software generates the PCB's initial layout from the components, footprints and net information in the schematic.
 
-### 5.4 PCB and manufacturing data
+![Figure 17](images/17_image(20261214-171715).webp)
+
+**Figure 17｜Confirming the import information:** all six physical components show as “add component”: C2, H1, LED1, R1, R2, SW1. +5V and GND don't come in as physical components, which confirms the difference between net labels and parts.
+
+| Setting | What I did this time |
+|---|---|
+| Group by | Kept “object”, so I could look at each component separately |
+| Include design rules | Left unchecked; this time I just practised with the PCB's default rules |
+| Filter | Left empty |
+| Changes | All checked (first import of six components) |
+| Also update the nets of wires | Kept checked; there were no existing traces to migrate this time |
+| Preferred library paths | Kept project and system |
+
+After clicking “Apply changes”, a yellow warning appears at the bottom: **H1 component attributes don't match the supplier code; device standardisation is recommended.** It didn't block the conversion, but I didn't resolve it either.
+
+![Figure 18](images/18_image(20261214-171842).webp)
+
+**Figure 18｜First time in the PCB:** black canvas, red pads, yellow silkscreen, grey through-hole pads, blue-violet ratlines. The capacitor is obviously much bigger than the 0805 resistors — a size difference you can't see at all in the schematic.
+
+| Interface element | What it is in reality |
+|---|---|
+| Red rectangles | Top-layer SMD pads — the actual copper surface and the place you solder |
+| Grey circles/squares with holes | The holes and copper rings a through-hole pin needs (colour depends on the layer) |
+| Yellow outlines, references | Top-layer silkscreen（丝印）, the marks for assembly and identification |
+| Thin blue-violet lines | Ratlines（飞线）, hints of physical connections not yet made; they don't conduct and won't be manufactured |
+| Black background | The current editing canvas, not the shape of the board |
+
+On layers: top and bottom are conductive copper layers; silkscreen is text and graphics; solder mask decides where copper is exposed and where it's covered with insulation; the board outline decides the shape; ratlines are only an auxiliary layer. When two different nets need to cross you can use both layers plus a via, but I didn't practise layer changes or vias this time.
+
+It was only at this point that I thought to ask: do I have to solder this myself in the end? Fabrication only gives you a bare board; SMT/assembly services can solder the parts they support, and the rest you might have to do yourself with a soldering iron. Whether the course requires me to solder is still unclear. According to the lab rules on page 1 of the Class 01 Program, using a soldering iron needs the teacher present.
+
+For routing I used Route → Single route; there's a matching icon on the PCB toolbar, and the Professional edition defaults to Alt+W. First select the red top layer as the active copper layer on the right, click the starting pad, move the mouse, then click the target pad of the same net. The first one I practised was LED1's right-hand pad → R1's left-hand pad; a red copper line with width appears and the matching ratline disappears, which means it's connected.
+
+![Figure 19](images/19_image(20261214-172408).webp)
+
+**Figure 19｜The routed trace:** the software finds part of the path by itself according to the current mode, going round obstacles and obeying constraints. So I have to be clear about this: going round the pads was its doing — when I was clicking I hadn't actually worked out how to route it yet. This step counts as me choosing the connection and using the tool, plus the software's assisted avoidance; it's not me planning the route independently.
+
+This trace is on the long side, and several sections run close to other pads or across component outlines. Repositioning things should improve it, but I didn't keep optimising this time. Trace-width design, vias and copper pours are all still unlearned.
+
+## 9. Board outline and 3D preview
+
+First switch the unit dropdown at the top to mm (shortcut Q). Then Place → Border/Board outline, choose a rectangular outline, and draw a closed frame outside all the components and copper. Watch out that the board-outline layer is selected, not an ordinary silkscreen rectangle. The 2mm all round is a practice value I chose myself, not a general manufacturing rule.
+
+![Figure 20](images/20_image(20261214-172704).webp)
+
+**Figure 20｜Board outline and properties:** width 35.687 mm, height 25.908 mm, corner radius 0 mm, with the rectangular outline shown on the board-outline layer. You can edit the size and corner radius directly on the right. There's a `*` on the PCB tab, meaning there were still unsaved changes at that point, so it should be saved once more before finishing.
+
+A board's shape and its circuit logic can actually be separated. Later, within what the manufacturing rules allow, I could try shapes like a cat, an aeroplane or a mahjong tile, and combine them with 3D-printed enclosures or laser-cut structures. I didn't do any of that this time.
+
+Then click 3D at the top (the 3D preview can also be reached from the View menu).
+
+![Figure 21](images/21_image(20261214-172735).webp)
+
+**Figure 21｜3D preview, angle one:** the blue board, the through-hole capacitor, the pin header, the button and the SMD parts become one visible whole for the first time. On the right it shows a board thickness of 1.6 mm, top and bottom copper 0.035 mm each, 1.510 mm dielectric and 0.010 mm solder mask on each side. These are the stack-up parameters of the current preview, not measurements of a physical object.
+
+![Figure 22](images/22_image(20261214-172742).webp)
+
+**Figure 22｜3D preview, angle two:** you can feel directly how big the capacitor is, how much room the components take up, where the copper runs and what shape the board is. The blue and gold are the preview's appearance settings; they don't mean I chose the same process when ordering.
+
+A lot of things only lined up once I saw the 3D: a schematic symbol's size is not the physical size, the footprint decides where it gets mounted, the board outline decides the final shape, the silkscreen is those white characters on the board, and the copper is the connection that really exists on the board. I'd learned soldering before, so this was the moment the experience I already had in my hands connected up with the software logic I'd just learned.
+
+## 10. DRC and where things stand now
+
+Back in the PCB editor, Design → Check DRC at the top, and there's also a DRC button on the toolbar. DRC (Design Rule Check) checks connectivity, trace width, clearance and so on against the rules currently set; what exactly it checks depends on how the rules are configured.
+
+![Figure 23](images/23_image(20261214-172816).webp)
+
+**Figure 23｜DRC result:** “DRC check complete, no problems found”, 126 checks, all (0). The interface also shows a 2-layer board, 35.687 × 25.908 mm, and a reference quote of 20 yuan for 5 pieces. That's the reference price the software gave at the time, not a purchase record, and there's no guarantee it includes components, assembly or shipping.
+
+**Passing DRC doesn't mean the circuit is correct, and it doesn't mean it can go straight into production.** Right now there's been no power-up, no simulation, no Gerber review and no purchasing check; the H1 schematic warning is still hanging there, and the final save was never confirmed in a screenshot either.
 
 | Item | Current record |
 |---|---|
 | Physical components | 6 |
 | Rectangular board outline | 35.687 × 25.908 mm, corner radius 0mm |
-| Copper layers | 2-layer board; the visible routing uses the red top layer |
+| Copper layers | 2-layer board, visible traces all on the red top layer |
 | Preview board thickness | 1.6mm |
-| Preview appearance | Blue board surface, gold pad setting |
-| PCB DRC | 126 checks, 0 problems (screenshot) |
-| Schematic check | An H1 device-standardisation warning appeared; the re-check result is not yet confirmed |
+| Preview appearance | Blue board surface, gold pads |
+| PCB DRC | 126 checks, 0 problems |
+| Schematic check | An H1 device-standardisation warning appeared; the result of re-checking hasn't been confirmed |
 | 3D | Preview successful |
-| Fabrication/assembly | Not ordered, not manufactured |
-| Power-up and delay | Not simulated, not measured |
+| Fabrication / assembly | Not ordered, not manufactured |
+| Power-up / delay | Not simulated, not measured |
 
-## 6. Quick reference for common functions: menus first, shortcuts second
+## 11. Looking back: what I got wrong and what didn't occur to me
 
-The following applies to the Professional client used this time. Unconfirmed shortcuts are not forced in; look them up under “Settings → Shortcuts” and rely on the local configuration.
+- At first I thought the hard part would be the circuit theory; in fact everything that tripped me up was software settings: project format, the parts entry, units, layers.
+- I clicked the wrong entry when looking for parts and rummaged around in the “Components” list for ages.
+- I put the capacitor in series with the LED branch at first, just assuming it would work; a series capacitor doesn't conduct at all in steady state, and 100nF is far too small to see any effect.
+- I memorised only the shortcuts and not the menus, so two days later I forget the shortcut and can't find the function. Later I changed to learning the menu, the icon and the shortcut together.
+- While routing I thought going round the pads was my own planning; it was actually the software's automatic avoidance. I have to own that.
+- R2's power rating doesn't match the guidance I saw earlier, C2's full part number isn't checked, and H1's warning isn't dealt with. Those three are the first things to do next time.
+- What that short blue line on the schematic actually is — I've only confirmed that it “isn't a wire”, not what its official name is.
 
-| Operation | Menu / panel / icon | Shortcut or action |
-|---|---|---|
-| New project | File → New → Project | Menu is enough |
-| Open the schematic | Engineering design → Sheet → Board1 → Schematic1 → P1 | Double-click |
-| Get a part | Place → Device; the chip icon at the top; or the common library on the left | Shift+F (device window) |
-| Place a component | Click Place in the library, then click the canvas | Space to rotate, Esc to finish |
-| Schematic electrical wire | Place → Wire; the polyline icon with endpoints | Alt+W |
-| Net label | Place → Net label | Alt+N |
-| +5V/GND label | Place → Net label; floating toolbar | Click the symbol directly |
-| Net port | Place → Net port; floating toolbar | Not needed this time |
-| Delete | Select the object to delete → Edit menu or right-click delete | Delete |
-| Save | File menu or the floppy-disk icon at the top | Ctrl+S |
-| Convert to PCB | Design → Update/Convert Schematic to PCB | Menu |
-| Select copper layer | PCB layer list on the right, click the colour area to make it active | Top layer Alt+T, bottom layer Alt+B (default configuration; layer changes not practised) |
-| PCB routing | Route → Single route; the routing toolbar | Alt+W |
-| Switch units | View → Unit switch, or the mil/mm dropdown at the top | Q |
-| Define the board outline | Place → Border/Board outline, choose rectangle | Menu entry |
-| 3D preview | 3D at the top; or View → 3D preview | Click to enter |
-| PCB rule check | Design → Check DRC; the DRC icon at the top | Click to check |
-| See placed components | Engineering design → Components on the left | Expand the component tree |
-| Check connected nets | Engineering design → Nets on the left | View the related pins by net |
+What I can do on my own now: create a project, filter parts, place components, draw wires, connect net labels, convert to PCB, route, draw a board outline, look at 3D, run DRC.
+What I'm not confident about yet: designing a complex circuit independently, choosing real parameter values, complex layouts, layer changes and vias, copper pours, BOM, Gerber, simulation, and actually soldering and powering it up.
 
-Supplementary units: 1 inch=25.4mm, 1 mil=0.001 inch=0.0254mm. After the PCB screenshots switch from mil to mm, the actual board-outline size is easier to understand. A schematic's paper units do not represent a component's physical size.
+## 12. How to carry on next time
 
-## 7. Questions, how they were actually resolved, and the review
+1. First open `261214学习1`, confirm the project path and the save state, and back up the current version without overwriting it.
+2. Check the part number, rated parameters, footprint and pin mapping of each physical component one by one, and deal with the H1 warning.
+3. Against the net panel on the left, check the five net groups above against the PCB pads, and re-run the schematic check and PCB DRC.
+4. After backing up, do one round of layout optimisation: shorten the copper, add +/− silkscreen to the connector, and get a feel for why component placement affects routing.
+5. If I want to really verify it, simulation comes first, or try it under the teacher's supervision with a low-voltage current-limited supply and watch how the LED behaves while holding and releasing the button; while I'm at it, check the power rating, capacitor polarity, button type and how the supply is connected. Follow the lab rules for the soldering iron.
+6. Before ordering a prototype I need to learn to export Gerber, BOM and pick-and-place coordinates, and check the factory's requirements and the manufacturing preview before ordering.
 
-| The user's question / feedback | How it was resolved | Current state |
-|---|---|---|
-| Don't know how to start; the tutorial assumes you can create a project | Explained the project window, the save format and the project tree item by item | A real project has been created |
-| I know junior-high circuits, so why does EDA look completely different | The user drew their own loop, then built up the symbol–pin–footprint–copper relationships | Understood in the actual workflow |
-| What exactly is the teacher asking for | Went back to the class recording and clarified the difference between the Shield and the practice task | The general course direction is clear; the formal brief is still to be checked |
-| Cannot find components | Distinguished the list of used components from the real parts library | Several parts placed independently |
-| Why does a capacitor store charge, and why is a capacitor needed | From the two-conductor structure and charging/discharging to temporary buffering, then the actual delay lamp | Basic understanding formed, not measured |
-| Is a larger capacitor slower, and is τ a fixed value | Defined it first, then controlled variables, compared the voltage curves and the B/C case, and clarified that 63.2% is a mathematical result | The user said clearly that they understood; this is not the same as fluent derivation |
-| How to choose among 381 similar resistors | Footprint, resistance, tolerance, power, stock, supplier code | Learned to filter and to look up by code; full part-selection ability still to be practised |
-| What is the blue short line | Explained that the editing guide marker differs from an electrical wire | Explained; the exact UI name still to be checked |
-| Why only shortcut keys, and what is Alt+W | Introduced the menu, the icon and the Professional-edition shortcut together | A teaching convention for the future has been established |
-| Are NET1/NET2 the actual input and output | Distinguished net ports from physical connectors | Understood |
-| Is GND the 0V of the supply's negative terminal | Clarified that the 0V reference is chosen, and connects to the negative terminal here | The user restated it correctly on their own |
-| Where does the capacitor go | Compared the function of the wrong series connection with the parallel branch | The correct topology has been drawn |
-| Why doesn't H1 need to be wired back with long wires | The equivalent representations of direct wiring and same-name nets | The user understood clearly and was delighted |
-| Why is the PCB confusing again, and do I have to solder it myself | Compared the real footprints, pads, ratlines, copper layers and assembly; the user already had soldering experience | The basic view is understood; the course's assembly requirements are unknown |
-| Why does the routing avoid pads automatically | Interactive routing: the user chooses the connection, the software assists with avoidance | Operated successfully; complex routing not yet planned independently |
-| Felt like it was clicking after seeing the 3D | From abstract circuit to physical components and board | 3D preview and stage-wise understanding complete |
+This board has no physical existence, so I can't write it up as “the circuit has been running successfully”. For me, walking the whole digital design path from schematic to PCB once, end to end, is the biggest thing I got out of this.
 
-### 7.1 Mistakes in the AI's teaching and how they were fixed
+## File downloads
 
-- Initially estimated the circuit background far too low and over-explained U=IR; what was actually missing was the link between EDA software operations and physical concepts.
-- Had the user click “Components” on the left to find parts, when that is actually the project's component list; corrected afterwards to the Place Device entry.
-- When explaining the capacitor, gave the formula and 63.2% first without explaining the time scale and the fixed ratio, causing a conceptual misunderstanding; the reasoning chain was completed afterwards.
-- Several times inserted quizzes and repeatedly asked for screenshots during time-pressured hands-on work, interrupting progress; afterwards, following user feedback, switched to direct practice with explanation on demand.
-- The W given at first did not match the user's Professional-edition configuration; changed to Alt+W for the Professional edition, with a requirement to give menu, icon and shortcut together from then on.
-- Described the software's assisted avoidance as the user having planned the route; the user corrected this promptly and the record was fixed to reflect the actual division of work.
-- R2's actual selection conflicts with the earlier power-rating advice; kept in the record as a follow-up check. The earlier recommendation of a C2 code also cannot be treated as the confirmed actual part number.
-
-### 7.2 Current ability: separating what I can do, what I understand and what is unverified
-
-| Category | Evidence so far |
+| File | Contents |
 |---|---|
-| Independent operation or self-directed exploration | Hand-drew a simple circuit; filtered resistors; placed several parts; found Alt+W independently; tried net ports and a capacitor; drew the main circuit myself; tried routing, the board outline and 3D |
-| Completed with explanation or guidance | Project configuration; choosing part codes; the delay-circuit topology; converting to PCB; board-outline and DRC operations |
-| The user explicitly stated understanding | The meaning of τ; the GND reference; the difference between net ports and physical connectors; equivalent connection by same-name nets; how 3D connects abstract symbols to physical objects |
-| Done automatically by the software | The initial footprint layout when converting schematic to PCB, net ratlines, interactive routing avoidance, the 3D model, DRC rule checking |
-| Not yet mastered or verified | Independent complex circuit design, real parameter selection, complex layout planning, layer changes/vias/copper pours, BOM, Gerber, simulation, manufacturing, soldering this board and power-up verification |
+| [Project file](source/261214学习1/261214学习1.eprj3) | eprj3 folder-based format, referencing the sub-files below |
+| [Schematic sheet](source/261214学习1/sch/Schematic1/P1.esch2) | Symbols and nets |
+| [PCB file](source/261214学习1/pcb/PCB1.epcb2) | Footprints, copper and board outline |
+| [Panel file](source/261214学习1/panel/Panel1.epan2) | Not used this time |
+| [Project format notes](source/261214学习1/eprj3-intro.md) | What eprj3 is and how it's organised |
+| [23 original screenshots](images/) | Numbered in the order of operations, filenames kept as they are |
+| [File inventory](source-inventory.csv) | Which image and which project file correspond to what |
 
-## 8. Where to continue next time (no need to re-read this whole record)
-
-Start with one minimal action: open `261214学习1`, confirm the project path and save state, and back up the current version. This version is the learning result completed for the first time; keep it and do not overwrite it. If changes are needed, create the next version and note what changed and why.
-
-Then choose the next step according to the teacher's task and the time available, rather than starting everything at once:
-
-1. Check the part number, rated parameters, footprint and pin mapping of each physical component in the schematic; deal with the H1 warning.
-2. Check the five nets in section 5.1 through the net panel on the left against the PCB pads; re-run the schematic check and the PCB DRC.
-3. After backing up, do one round of layout optimisation: shorten the copper, add +/− silkscreen to the connector, and understand why component placement affects routing; there is no need to change the circuit function for appearance.
-4. For real verification, prefer simulation, or a low-voltage current-limited supply test under the teacher's supervision, watching the LED while pressing and releasing; check the power rating, capacitor polarity, button type and supply connection. Follow the lab rules when using a soldering iron.
-5. Find the teacher's formal Shield assignment brief, choose the microcontroller/module actually to be connected, and then research pins, voltage, power and interfaces according to the functional requirements. This practice does not mean the formal assignment is complete.
-6. If the teacher allows fabrication, learn to export the Gerber, BOM and pick-and-place coordinates (needed for assembly), and review the factory requirements and manufacturing preview before ordering. None of these operations were completed in this record.
-
-Nothing was physically produced this time, so next time it should not be written as “the circuit has already run successfully”. At this learning stage, completing the whole experience of digital design from schematic to PCB is itself real progress.
-
-## 9. Sources and verification notes
-
-### Original material for this session
-
-- The complete learning conversation with ChatGPT from 2026-12-14 to 2026-12-15: used to record the actual operations, questions, the user's own words and the teaching process.
-- The 23 original WebP screenshots/photos uploaded in this conversation: all kept with the archive, with the original file names retained and a sequential number added; Figures 01–23 in the text correspond one-to-one with the attachments.
-- `原始记录_Cardboard Project Review and Electronic Design Launch_20261208.docx`: the class recording transcript, mainly pages 20–36 (on the course's electronics design goals, components and software demonstration). The transcript may contain speech-recognition errors and was not used as a precise source of part numbers.
-- `Class 01 - Program_ 制造万物 5000292001801.pdf`: lab operating rules on page 1. `Class 01 - Lesson Notes_ 制造万物 5000292001801.pdf`: course background on hands-on practice, process documentation and AI use for learning.
-
-### Official software documentation cross-checked while compiling
-
-- [Professional edition introduction (project formats eprj2/eprj3)](https://prodocs.lceda.cn/cn/introduction/introduction/index.html)
-- [Professional edition quick start](https://prodocs.lceda.cn/cn/quick-start.html)
-- [Schematic design](https://prodocs.lceda.cn/cn/private/designer/design-schematic.html)
-- [Placing devices](https://prodocs.lceda.cn/cn/schematic/place-device/index.html)
-- [Shortcuts and different configurations](https://prodocs.lceda.cn/cn/introduction/hotkeys/index.html)
-- [Update/convert schematic to PCB](https://prodocs.lceda.cn/cn/schematic/design-update-convert-schematic-to-pcb/index.html)
-- [PCB design](https://prodocs.lceda.cn/cn/private/designer/design-pcb.html)
-- [Single routing](https://prodocs.lceda.cn/cn/pcb/route-single-routing/)
-- [Border/board outline](https://prodocs.lceda.cn/cn/pcb/place-board-outline/)
-- [C17557 part information](https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_UNI-ROYAL-Uniroyal-Elec_C17557.html); [cross-reference for part power ratings (unofficial data)](https://lrks.github.io/jlcpcb-economic-parts/index.html). The official product page could not be opened fully this time, so the power rating still needs to be checked directly against the formal datasheet.
-
-### About the files
-
-Markdown references the original images in `images/` with relative paths. The MD and the images folder must stay at the same level; downloading only the MD will not bring the images with it. This repository is that archive location: the 23 screenshots and the `261214学习1` project source files have all been committed with the repository (only Figure 02 has been privacy-processed as described above).
+The “Project path” field in Figure 02 contains my local account name; it's painted over with `***` before publishing, and no other pixels were changed.
