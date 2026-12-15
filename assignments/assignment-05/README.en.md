@@ -138,7 +138,7 @@ The time constant of a first-order RC circuit is defined as:
 
 **τ = R × C (in seconds)**
 
-The ideal charging formula is Uc(t) = Vs × (1 − exp(−t/τ)). Substituting t=τ gives Uc/Vs = 1 − exp(−1) ≈ 0.632. exp is the exponential function; no differential equations are needed here.
+The ideal charging formula is Uc(t) = Vs × (1 − exp(−t/τ)). Substituting t=τ gives Uc/Vs = 1 − exp(−1) ≈ 0.632.
 
 τ is therefore the time to charge from 0V to about 63.2% of the final voltage.
 
@@ -146,7 +146,7 @@ The ideal charging formula is Uc(t) = Vs × (1 − exp(−t/τ)). Substituting t
 
 Changing R and C changes how the voltage varies over time, which is useful for light fades, button debouncing, filtering and timing. Real applications usually need transistors, comparators or dedicated driver circuits to do it accurately.
 
-The LED branch on this board is not a pure linear resistor, and there is a parallel load while charging, so **you cannot take τ=R1×C2 or R2×C2 as the number of seconds until the LED goes out**.
+The LED branch on this board is not a pure linear resistor, and there is a parallel load while charging, so you cannot take τ=R1×C2 or R2×C2 as the number of seconds until the LED goes out.
 
 ## 5. Resistor, LED, wires and nets
 
@@ -253,7 +253,7 @@ C1 (100nF) was a trial part that has been replaced and is not counted among thes
 
 The values were estimated like this: 5V supply, red LED forward drop taken as about 2V, aiming for around 10mA, which gives (5−2)/0.01=300Ω, so I picked the common 330Ω. That calculation assumes a single current-limiting resistor. With R2 added, the steady-state LED current is smaller — using the same 2V estimate, with the button held and the capacitor at steady state, I ≈ (5−2)/(220+330) ≈ 5.45mA and the capacitor settles at about 5−0.00545×220 ≈ 3.8V. A real LED's forward drop varies with current and temperature, so this is an estimate, not a measurement.
 
-R2 limits the initial charging current. Assuming the capacitor starts at 0V, an ideal 5V supply and the switch closed, the initial current through R2 is at most about 5/220 = 22.7mA and the initial power about 5²/220 = 0.114W, dropping from there. The part data I found shows C17557 usually rated 125mW (1/8W), while the advice I had seen earlier was at least 0.25W; the two do not match. That needs checking against the datasheet, pulse conditions and derating, and it would be better to pick a higher-rated part and check the footprint before building it for real. **This is not something DRC can check for me.**
+R2 limits the initial charging current. Assuming the capacitor starts at 0V, an ideal 5V supply and the switch closed, the initial current through R2 is at most about 5/220 = 22.7mA and the initial power about 5²/220 = 0.114W, dropping from there. The part data I found shows C17557 usually rated 125mW (1/8W), while the advice I had seen earlier was at least 0.25W; the two do not match. That needs checking against the datasheet, pulse conditions and derating, and it would be better to pick a higher-rated part and check the footprint before building it for real. 
 
 ## 8. Moving to the PCB: footprints, ratlines, routing
 
