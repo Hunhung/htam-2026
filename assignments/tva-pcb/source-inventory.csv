@@ -11,5 +11,6 @@ images/15-schematic-drc-recheck.png,TVA工牌/05 学习过程/261221 原理图/1
 images/16-imported-parts-and-airwires.png,TVA工牌/05 学习过程/261221 PCB/16 导入元件与飞线.png,PCB 导入元件与飞线,"重新保存为 PNG 以去除元数据，未裁剪、未改画",布局阶段
 images/18-tree-and-five-leds-trial.png,TVA工牌/05 学习过程/261221 PCB/18 世界树与五颗灯试排.png,PCB 世界树与五颗灯试排,"重新保存为 PNG 以去除元数据，未裁剪、未改画",布局阶段
 images/20-corner-holes-and-nano.png,TVA工牌/05 学习过程/261221 PCB/20 四角安装孔与 Nano 调整.png,PCB 四角安装孔与 Nano 调整,"重新保存为 PNG 以去除元数据，未裁剪、未改画",布局阶段
-images/21-layered-routing.svg,TVA工牌/05 学习过程/261221 PCB/21 世界树分层走线讲解.svg,世界树分层走线讲解,"原样复制；已检查为纯矢量，无脚本、外链、注释或元数据",只强调重点走线，不是完整布线图
-images/design-front-back.png,TVA工牌/Loki_工牌优化_双面示意.png,优化版双面设计示意,"重新保存为 PNG 以去除元数据，未裁剪、未改画",设计示意，不是实物照片或制板结果
+images/final-board-top-silkscreen.png,桌面/ScreenShot_2026-12-22_021102_847.png,最终工程 Loki 的顶层丝印层整板视图,"裁剪为原图 (930,380)-(1715,1695)，去掉 EDA 菜单、项目树、底部栏和界面边缘；重新保存为 PNG，去除元数据",最终工程整板视图，不是实物照片；未改板图内容
+images/final-board-bottom-silkscreen.png,桌面/ScreenShot_2026-12-22_021109_255.png,最终工程 Loki 的底层丝印层整板视图,"裁剪为原图 (930,380)-(1715,1695)，去掉 EDA 菜单、项目树、底部栏和界面边缘；重新保存为 PNG，去除元数据",最终工程整板视图，不是实物照片；未改板图内容
+images/design-front-back.png,TVA工牌/Loki_双面示意.png,Loki 双面设计示意,"重新保存为 PNG 以去除元数据，未裁剪、未改画",设计示意，不是实物照片或制板结果

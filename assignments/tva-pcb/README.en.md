@@ -6,7 +6,7 @@
 
 > **Archive location:** The text and materials do not give a formal assignment number. The repository already has records 1, 2, 3–4 and 5, so this record is kept temporarily at `assignments/tva-pcb` instead of being called the “sixth assignment”.
 >
-> **Current status:** The schematic and PCB design checks have been taken through the final optimized project. The schematic recheck has one warning left; PCB DRC in the optimized version shows 126 checks and no problems found. No records were found for fabrication, soldering, power-on, lighting behaviour, current measurements, a finished enclosure or an instructor's review conclusion. The light sequence described below is still an idea for an interaction, not a measured result.
+> **Current status:** The schematic and PCB design checks have been taken through the final project `Loki`. The schematic recheck has one warning left; PCB DRC in `Loki` shows 126 checks and no problems found. No records were found for fabrication, soldering, power-on, lighting behaviour, current measurements, a finished enclosure or an instructor's review conclusion. The light sequence described below is still an idea for an interaction, not a measured result.
 
 ## Part 1 | Morning of 261215: following the teacher to make an Arduino Nano breakout board
 
@@ -94,31 +94,27 @@ The PCB part basically followed the style of Loki's badge. I first vectorised th
 
 **Figure 20 | Four corner mounting holes and Nano adjustment: a round hole has been added at each corner of the outline; the Nano lies horizontally below the roots, with the three headers above it, leaving positions for fixing the future enclosure.**
 
-### Silkscreen, copper and layered routing
+### Silkscreen and final full-board views
 
 For the pattern I chose silkscreen printing: the Cosmic Tree on the top layer and the badge content on the bottom layer.
 
-When routing, I deliberately made the traces between the lights and the button follow the structure of the branches, integrating the circuit into the pattern. For other traces less related to the pattern, I put vias in the middle to go to the bottom layer, so as not to affect the pattern and to make the top-layer circuit easier to distribute.
+![Loki final board with the top silkscreen layer selected](images/final-board-top-silkscreen.png)
 
-![Layered routing explanation for the world tree](images/21-layered-routing.svg)
+**Figure 21 | Full-board view with the top silkscreen layer selected: in EasyEDA, the yellow world tree, pads, traces and four corner mounting holes are shown together on the board.**
 
-**Figure 21 | Layered routing explanation for the world tree: the left view shows bottom-layer copper for D3, D5 and D9 running up the trunk; the right view shows D9 changing to the top layer through a via at the centre of the crown and then branching to the three green LEDs. Only key traces are emphasised; this is not a complete routing diagram.**
+![Loki final board with the bottom silkscreen layer selected](images/final-board-bottom-silkscreen.png)
 
-![Double-sided design illustration for the optimized Loki badge](images/design-front-back.png)
+**Figure 22 | Full-board view with the bottom silkscreen layer selected: the green TVA title, logo, badge number and photo area are shown over the board routing.**
 
-**Design illustration | Double-sided illustration of the optimized Loki badge: left is the world-tree side with components; right is the front with title, badge number, logo and photo area. This is a design illustration, not a photograph of a physical board or a fabrication result.**
+Editorial check | Silkscreen and copper: in PCB terms, “silkscreen” is the marking layer printed on the board, not copper. The two full-board screenshots are views of the final `Loki` project inside EasyEDA; they are not photographs of a physical board and do not add any new DRC or lighting test result.
 
-Editorial check | Silkscreen and copper: in PCB terms, “silkscreen” is the marking layer printed on the board, not copper. The grey tree shape in figure 21 is a silkscreen reference; the coloured lines are the copper traces that have been emphasised. This figure explains only selected routing and is not a complete routing diagram. The final project is `Loki_工牌优化`; the double-sided illustration only explains the intended appearance and placement, and is not a finished, fabricated badge.
+![Loki double-sided design illustration](images/design-front-back.png)
 
-### Division of work, tool assistance and version changes
-
-The interaction idea, the V1–V3 hand drawings, the component and placement choices, and the resistor adjustments and moves I made myself were my work. WorkBuddy assisted with visual assets and tables, including the BOM, the pin assignment table and the process image index. Codex assisted with the specific routing, optimisation and checks. The final `Loki_工牌优化` therefore must not be described as entirely hand-routed by me.
-
-Comparing project versions shows that after the first version the positions and orientation of R1 and R2 changed, and the orientation of R3–R5 also changed. The available materials do not say who performed each individual move, so this page records only the verifiable changes and does not assign any particular move to a particular person.
+**Design illustration | Double-sided illustration of the Loki badge: left is the world-tree side with components; right is the front with title, badge number, logo and photo area. This is a design illustration, not a photograph of a physical board or a fabrication result.**
 
 ### Engineering reference tables
 
-WorkBuddy compiled the two tables below from the final project. For this publication they were checked against the embedded device library, designators and pad nets in `Loki_工牌优化`. The tables describe connections only; they do not turn a design intention into a physical test result. On a phone, swipe the tables sideways to see all columns.
+WorkBuddy compiled the two tables below from the final project. For this publication they were checked against the embedded device library, designators and pad nets in `Loki`. The tables describe connections only; they do not turn a design intention into a physical test result. On a phone, swipe the tables sideways to see all columns.
 
 | Ref | Part / value | Package | Qty | LCSC part no. |
 | --- | --- | --- | ---: | --- |
@@ -146,4 +142,4 @@ Total: 16 components of 7 types. In the library symbols, pin 2 of LED1 and LED2 
 
 The other 20 Nano pins are unconnected in the project. SW2.1 is also unconnected; the text explains that the no-connect markers were omitted. The switch's internal normally-connected and pressed connections still need to be confirmed against the physical datasheet or with a multimeter. The SW2 part number states a height of 5 mm, while the library package and 3D model names include `4.5H`; whether the package shape matches the physical part also remains to be checked. The LCSC numbers above come from the embedded library and were not checked online for stock, price or lifecycle status.
 
-This page publishes only the edited text and the selected, processed process images. It does not provide engineering source files for download. The final project remains the local `Loki_工牌优化`; publishing its source files would require separate confirmation and a check for personal metadata.
+This page publishes only the edited text and the selected, processed process images. It does not provide engineering source files for download. The final project remains the local `Loki`; publishing its source files would require separate confirmation and a check for personal metadata.

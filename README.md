@@ -53,9 +53,9 @@
 
 [中文记录](assignments/tva-pcb/README.md) · [English](assignments/tva-pcb/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/tva-pcb/tva-261221-bilingual-review.html)
 
-先回顾 261215 上午跟着老师做的 Arduino Nano 扩展板，再记录 TVA 工牌从手绘 V1–V3、原理图、PCB 布局到分层走线的设计过程，含 WorkBuddy 与 Codex 的协助说明及最终工程核对表。
+先回顾 261215 上午跟着老师做的 Arduino Nano 扩展板，再记录 TVA 工牌从手绘 V1–V3、原理图、PCB 布局到丝印整板视图的设计过程，并附最终工程核对表。
 
-> 状态：优化版 PCB DRC 126 项检查未发现问题；原理图剩 1 条警告；未制板、未通电，灯效仍为设想，外壳仅预留安装孔，老师审板结论未提供。
+> 状态：最终工程 `Loki` 的 PCB DRC 126 项检查未发现问题；原理图剩 1 条警告；未制板、未通电，灯效仍为设想，外壳仅预留安装孔，老师审板结论未提供。
 
 ## 许可
 
