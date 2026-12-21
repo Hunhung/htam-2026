@@ -2,15 +2,15 @@
 
 [中文](README.md) | [English](README.en.md)
 
-[Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/tva-pcb/tva-261221-bilingual-review.html) · [Asset map](source-inventory.csv)
+[Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-06/tva-261221-bilingual-review.html) · [Asset map](source-inventory.csv)
 
-> **Archive location:** The text and materials do not give a formal assignment number. The repository already has records 1, 2, 3–4 and 5, so this record is kept temporarily at `assignments/tva-pcb` instead of being called the “sixth assignment”.
+> **Assignment number:** 06.
 >
 > **Current status:** The schematic and PCB design checks have been taken through the final project `Loki`. The schematic recheck has one warning left; PCB DRC in `Loki` shows 126 checks and no problems found. No records were found for fabrication, soldering, power-on, lighting behaviour, current measurements, a finished enclosure or an instructor's review conclusion. The light sequence described below is still an idea for an interaction, not a measured result.
 
 ## Part 1 | Morning of 261215: following the teacher to make an Arduino Nano breakout board
 
-On the morning of last Tuesday, I followed the teacher's guidance and used EasyEDA Professional to make an Arduino Nano breakout board. I followed the teacher from creating a project and placing the Nano, added an LED output, a button input and 1×3 headers in the schematic, then moved to the PCB for placement, routing, the board outline and four corner mounting holes, and ran DRC. In class I learned to tell physical pin numbers from logical pin names, and I was introduced to net labels, footprints, two-layer routing and vias. This part looks back only at that class; the TVA badge design starts below.
+On the morning of last Tuesday, we followed the teacher in class and used EasyEDA Professional to make an Arduino Nano breakout board. Starting with a new project and placing the Nano, we added an LED output, a button input and 1×3 headers in the schematic, then moved to the PCB for placement, routing, the board outline and four corner mounting holes, and ran DRC.
 
 ![Classroom schematic from the morning of 261215](images/261215-class-schematic.png)
 
@@ -30,7 +30,7 @@ Loki is a character I like very much. From Loki's badge in *Avengers 5*, I thoug
 
 **Figure 01 | TVA badge reference thumbnails: on the left, the white traces on the back of the dark board look like a world tree; on the right, the black-and-gold front carries a title, badge number, logo and photo area.**
 
-Reference credit: the physical PCB photo is from Xiaohongshu user 「饿伶」, and the front/back design drawings are from 「美咲文绘」. The source is kept here and copyright remains with the original authors; the reference images are not covered by this repository's CC BY-NC 4.0 license.
+Copyright remains with the original authors; the reference images are not covered by this repository's CC BY-NC 4.0 license.
 
 ### Starting from the simplest circuit: V1 → V2 → V3
 
@@ -39,8 +39,6 @@ Again I started from the part I understood most easily: I first drew the simples
 ![Hand-drawn basic circuits and world-tree light positions](images/05-circuit-and-light-layout.png)
 
 **Figure 05 | Basic circuits and world-tree light positions: the upper sketches show a simple series circuit and a parallel-LED branch; below, two yellow light positions, three green light positions and the button at the roots are drawn inside the badge outline.**
-
-Editorial check | How the three hand-drawn versions changed: V1 gives each of the five LEDs its own output. V2 puts the three green LEDs on D9 with one shared resistor. V3 keeps D9 driving the three green LEDs together, but gives each LED its own series 499 Ω resistor on the cathode side; D3 and D5 still drive the two yellow LEDs separately. The final project uses the V3 connection. This records a design choice; the text says the concern was “practical variations and interaction”, but there are no measured current-sharing data.
 
 ![Hand-drawn V1 and V2](images/06-handdrawn-v1-v2.jpg)
 
@@ -58,13 +56,9 @@ Following what I had learned from the teacher in the previous class, I made an a
 
 **Figure 12 | Red-line current guess: red marks connect VCC, the button and D2, and also join D3, D5 and D9; this was a question sketch at the time, not the final routing.**
 
-Editorial check | Signals and current: the red lines in figure 12 are notes from that moment of guessing, not copper connections in the final PCB. In the final connection, D2 reads the button, while D3, D5 and D9 are three separate outputs and must not be joined together. The button sends a logic-level signal to D2, but the LED branches still carry current: D3 → LED1 → R1 → GND, D5 → LED2 → R2 → GND, and D9 → the anode and then cathode of each green LED → R3, R4 or R5 → GND. Pins 4 and 29 of the Nano are both labelled GND; nets with the same name are the same electrical ground.
-
 ### Components, the 1206 package and the first DRC
 
 For component selection I mostly chose what the teacher used in class. I noticed that the 1206 package is very important. For the current-limiting resistors I also referred to the teacher's example. For the specific current calculations I used AI to calculate and judge whether each electronic component was being used within its safe operating range.
-
-Editorial check | Final parts: LED1 and LED2 are two yellow XL-3216UYC LEDs, and LED3–LED5 are three green XL-3216UGC LEDs. R1–R5 are five 499 Ω current-limiting resistors, and R0 is one 10 kΩ pull-down resistor. The text mentions using AI for current calculations, but the supplied materials contain no calculation sheet or result. This page does not add specific current values or present them as measurements.
 
 The first DRC produced 15 warnings, all about nets not on the schematic grid or unused pins. This did not mean there was an error in the principle, so I adjusted the position on the grid and it was fine. Unused pins can be marked with an × symbol, but I left those out; I thought I would just keep an eye on them each time.
 
@@ -75,8 +69,6 @@ The first DRC produced 15 warnings, all about nets not on the schematic grid or 
 ![Schematic DRC recheck after adjusting the grid](images/15-schematic-drc-recheck.png)
 
 **Figure 15 | Schematic recheck after adjusting the grid: 0 fatal errors, 0 errors and 1 warning; the remaining one is the floating-pin summary for unused U1 pins and SW2.1.**
-
-Editorial check | DRC numbers: of the first 15 warnings, 14 were “net graphic not on the schematic grid” and one was “component pin left floating”. After the adjustment, one floating-pin summary warning remained, so the count went from **15 → 1**, not to zero. That last warning corresponds to the no-connect markers the text says were omitted. DRC is a software rule check; it does not prove the circuit principle is correct, and it is not a physical test.
 
 ### From airwires to a world tree: PCB placement
 
@@ -98,6 +90,8 @@ The PCB part basically followed the style of Loki's badge. I first vectorised th
 
 For the pattern I chose silkscreen printing: the Cosmic Tree on the top layer and the badge content on the bottom layer.
 
+When routing, I deliberately made the traces between the lights and the button follow the structure of the branches, integrating the circuit into the pattern. For other traces less related to the pattern, I put vias in the middle to go to the bottom layer, so as not to affect the pattern and to make the top-layer circuit easier to distribute.
+
 ![Loki final board with the top silkscreen layer selected](images/final-board-top-silkscreen.png)
 
 **Figure 21 | Full-board view with the top silkscreen layer selected: in EasyEDA, the yellow world tree, pads, traces and four corner mounting holes are shown together on the board.**
@@ -105,8 +99,6 @@ For the pattern I chose silkscreen printing: the Cosmic Tree on the top layer an
 ![Loki final board with the bottom silkscreen layer selected](images/final-board-bottom-silkscreen.png)
 
 **Figure 22 | Full-board view with the bottom silkscreen layer selected: the green TVA title, logo, badge number and photo area are shown over the board routing.**
-
-Editorial check | Silkscreen and copper: in PCB terms, “silkscreen” is the marking layer printed on the board, not copper. The two full-board screenshots are views of the final `Loki` project inside EasyEDA; they are not photographs of a physical board and do not add any new DRC or lighting test result.
 
 ![Loki double-sided design illustration](images/design-front-back.png)
 

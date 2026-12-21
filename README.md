@@ -47,11 +47,11 @@
 
 > 状态：数字设计闭环完成，PCB DRC 126 项 0 问题；未制板、未通电、未仿真，H1 器件标准化警告待处理。
 
-## TVA 工牌 PCB 学习记录（作业编号待确认）
+## 第六次作业：TVA 工牌 PCB 学习记录
 
 261221 · 从手绘电路到世界树 PCB
 
-[中文记录](assignments/tva-pcb/README.md) · [English](assignments/tva-pcb/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/tva-pcb/tva-261221-bilingual-review.html)
+[中文记录](assignments/assignment-06/README.md) · [English](assignments/assignment-06/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-06/tva-261221-bilingual-review.html)
 
 先回顾 261215 上午跟着老师做的 Arduino Nano 扩展板，再记录 TVA 工牌从手绘 V1–V3、原理图、PCB 布局到丝印整板视图的设计过程，并附最终工程核对表。
 
