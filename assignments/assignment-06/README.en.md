@@ -106,7 +106,7 @@ When routing, I deliberately made the traces between the lights and the button f
 
 ### Engineering reference tables
 
-WorkBuddy compiled the two tables below from the final project. For this publication they were checked against the embedded device library, designators and pad nets in `Loki`. The tables describe connections only; they do not turn a design intention into a physical test result. On a phone, swipe the tables sideways to see all columns.
+The two tables below are compiled from the embedded device library, designators and pad nets in the final `Loki` project. The tables describe connections only; they do not turn a design intention into a physical test result. On a phone, swipe the tables sideways to see all columns.
 
 | Ref | Part / value | Package | Qty | LCSC part no. |
 | --- | --- | --- | ---: | --- |
@@ -134,4 +134,4 @@ Total: 16 components of 7 types. In the library symbols, pin 2 of LED1 and LED2 
 
 The other 20 Nano pins are unconnected in the project. SW2.1 is also unconnected; the text explains that the no-connect markers were omitted. The switch's internal normally-connected and pressed connections still need to be confirmed against the physical datasheet or with a multimeter. The SW2 part number states a height of 5 mm, while the library package and 3D model names include `4.5H`; whether the package shape matches the physical part also remains to be checked. The LCSC numbers above come from the embedded library and were not checked online for stock, price or lifecycle status.
 
-This page publishes only the edited text and the selected, processed process images. It does not provide engineering source files for download. The final project remains the local `Loki`; publishing its source files would require separate confirmation and a check for personal metadata.
+This page does not provide engineering source files for download. The final project remains the local `Loki`; publishing its source files would require separate confirmation and a check for personal metadata.

@@ -62,7 +62,7 @@ pre{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:13px;
 <p>图案我选择了丝网印刷，顶层的宇宙树和底层的工牌内容。</p>
 <p>布线的时候，我刻意让灯和按钮之间的排线，按照树枝的结构分布，把电路融入图案，而其他与图案关系较小的线，在中间打了孔做到底层，回避影响图案，也方便顶层的电路更简洁的分布。</p>
 <div class="gallery"><figure><button class="image-button" type="button" aria-label="图 21｜顶层丝印层整板视图：在嘉立创 EDA 中选中顶层丝印层后，黄色的世界树、焊盘、走线和四角安装孔叠在同一张板图上。"><img src="images/final-board-top-silkscreen.png" alt="Loki 顶层丝印层整板视图" loading="lazy" decoding="async"></button><figcaption><strong>图 21｜顶层丝印层整板视图：在嘉立创 EDA 中选中顶层丝印层后，黄色的世界树、焊盘、走线和四角安装孔叠在同一张板图上。</strong></figcaption></figure><figure><button class="image-button" type="button" aria-label="图 22｜底层丝印层整板视图：切换到底层丝印层后，绿色的 TVA 标题、标志、编号和照片区与整板走线叠在一起。"><img src="images/final-board-bottom-silkscreen.png" alt="Loki 底层丝印层整板视图" loading="lazy" decoding="async"></button><figcaption><strong>图 22｜底层丝印层整板视图：切换到底层丝印层后，绿色的 TVA 标题、标志、编号和照片区与整板走线叠在一起。</strong></figcaption></figure><figure><button class="image-button" type="button" aria-label="设计示意｜Loki 工牌双面示意：左为带元件的世界树面，右为带标题、编号、标志和照片区的正面；这是设计示意，不是实物照片或制板结果。"><img src="images/design-front-back.png" alt="Loki 工牌双面设计示意" loading="lazy" decoding="async"></button><figcaption><strong>设计示意｜Loki 工牌双面示意：左为带元件的世界树面，右为带标题、编号、标志和照片区的正面；这是设计示意，不是实物照片或制板结果。</strong></figcaption></figure></div><h3 id="zh-8">工程核对表</h3>
-<p>以下两张表由 WorkBuddy 从最终工程整理，本次按 <code>Loki</code> 的器件库、位号和焊盘网络复核后选用。表里只写连接关系，不把设计意图写成实物验证。手机阅读时，表格可左右滑动。</p>
+<p>以下两张表按最终工程 <code>Loki</code> 的器件库、位号和焊盘网络整理。表里只写连接关系，不把设计意图写成实物验证。手机阅读时，表格可左右滑动。</p>
 <div class="table-wrap" role="region" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
@@ -183,7 +183,7 @@ pre{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:13px;
 </tbody>
 </table>
 </div><p>其余 20 个 Nano 引脚在工程中未连接。SW2.1 也是未连接脚，正文说明这是省略了不连接标识；但开关内部的常通/按下导通关系还需要按实物规格书或万用表确认。SW2 的型号标称高度为 5 mm，工程库的封装名和 3D 模型名却带 <code>4.5H</code>，封装外形是否与实物一致也待核对。表中的立创编号来自工程内嵌库，未联网核对库存、价格或生命周期。</p>
-<p>本页只发布整理后的文字和经过处理的选用过程图，不提供工程源文件下载。最终工程仍以本地 <code>Loki</code> 为准；如需公开工程源文件，应另行确认并检查个人元数据。</p>
+<p>本页不提供工程源文件下载。最终工程仍以本地 <code>Loki</code> 为准；如需公开工程源文件，应另行确认并检查个人元数据。</p>
 </article>
 <article class="document" lang="en" id="doc-en" hidden><h1>261221 · TVA Badge PCB Learning Record</h1>
 <p><a href="README.md">中文</a> | <a href="README.en.md">English</a></p>
@@ -211,7 +211,7 @@ pre{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:13px;
 <p>For the pattern I chose silkscreen printing: the Cosmic Tree on the top layer and the badge content on the bottom layer.</p>
 <p>When routing, I deliberately made the traces between the lights and the button follow the structure of the branches, integrating the circuit into the pattern. For other traces less related to the pattern, I put vias in the middle to go to the bottom layer, so as not to affect the pattern and to make the top-layer circuit easier to distribute.</p>
 <div class="gallery"><figure><button class="image-button" type="button" aria-label="Figure 21 | Full-board view with the top silkscreen layer selected: in EasyEDA, the yellow world tree, pads, traces and four corner mounting holes are shown together on the board."><img src="images/final-board-top-silkscreen.png" alt="Loki final board with the top silkscreen layer selected" loading="lazy" decoding="async"></button><figcaption><strong>Figure 21 | Full-board view with the top silkscreen layer selected: in EasyEDA, the yellow world tree, pads, traces and four corner mounting holes are shown together on the board.</strong></figcaption></figure><figure><button class="image-button" type="button" aria-label="Figure 22 | Full-board view with the bottom silkscreen layer selected: the green TVA title, logo, badge number and photo area are shown over the board routing."><img src="images/final-board-bottom-silkscreen.png" alt="Loki final board with the bottom silkscreen layer selected" loading="lazy" decoding="async"></button><figcaption><strong>Figure 22 | Full-board view with the bottom silkscreen layer selected: the green TVA title, logo, badge number and photo area are shown over the board routing.</strong></figcaption></figure><figure><button class="image-button" type="button" aria-label="Design illustration | Double-sided illustration of the Loki badge: left is the world-tree side with components; right is the front with title, badge number, logo and photo area. This is a design illustration, not a photograph of a physical board or a fabrication result."><img src="images/design-front-back.png" alt="Loki double-sided design illustration" loading="lazy" decoding="async"></button><figcaption><strong>Design illustration | Double-sided illustration of the Loki badge: left is the world-tree side with components; right is the front with title, badge number, logo and photo area. This is a design illustration, not a photograph of a physical board or a fabrication result.</strong></figcaption></figure></div><h3 id="en-8">Engineering reference tables</h3>
-<p>WorkBuddy compiled the two tables below from the final project. For this publication they were checked against the embedded device library, designators and pad nets in <code>Loki</code>. The tables describe connections only; they do not turn a design intention into a physical test result. On a phone, swipe the tables sideways to see all columns.</p>
+<p>The two tables below are compiled from the embedded device library, designators and pad nets in the final <code>Loki</code> project. The tables describe connections only; they do not turn a design intention into a physical test result. On a phone, swipe the tables sideways to see all columns.</p>
 <div class="table-wrap" role="region" tabindex="0" aria-label="Table, scroll horizontally"><table>
 <thead>
 <tr>
@@ -332,7 +332,7 @@ pre{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:13px;
 </tbody>
 </table>
 </div><p>The other 20 Nano pins are unconnected in the project. SW2.1 is also unconnected; the text explains that the no-connect markers were omitted. The switch's internal normally-connected and pressed connections still need to be confirmed against the physical datasheet or with a multimeter. The SW2 part number states a height of 5 mm, while the library package and 3D model names include <code>4.5H</code>; whether the package shape matches the physical part also remains to be checked. The LCSC numbers above come from the embedded library and were not checked online for stock, price or lifecycle status.</p>
-<p>This page publishes only the edited text and the selected, processed process images. It does not provide engineering source files for download. The final project remains the local <code>Loki</code>; publishing its source files would require separate confirmation and a check for personal metadata.</p>
+<p>This page does not provide engineering source files for download. The final project remains the local <code>Loki</code>; publishing its source files would require separate confirmation and a check for personal metadata.</p>
 </article>
 </main>
 <dialog><button type="button" aria-label="关闭图片 Close image">关闭 Close</button><img alt=""></dialog>
