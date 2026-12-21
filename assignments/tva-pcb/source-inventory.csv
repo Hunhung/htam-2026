@@ -1,0 +1,15 @@
+published_file,source_file,use,processing,note
+images/261215-class-schematic.png,制造万物06/上课学习记录/ScreenShot_2026-12-15_101401_093.png,261215 上午随堂原理图,"裁剪为原图 (700,450)-(2220,1320)，去掉录制浮窗、头像和界面边缘；重新保存为 PNG，去除元数据",课堂练习；不是 TVA 最终工程
+images/261215-class-3d.png,制造万物06/上课学习记录/ScreenShot_2026-12-15_111715_603.png,261215 上午随堂 PCB 的 3D 预览,"裁剪为原图 (780,345)-(2200,1720)，去掉录制浮窗、头像和界面边缘；重新保存为 PNG，去除元数据",课堂练习；不是 TVA 最终工程
+images/01-tva-badge-reference.jpg,TVA工牌/05 学习过程/261221 原理图/01 TVA工牌实物小图.jpg,第三方 TVA 工牌参考小图,"仅重新保存 JPEG 以去除元数据，未裁剪、未改画；像素经重编码",来源：小红书「饿伶」的 PCB 实物与「美咲文绘」的正反面设计稿；版权归原作者，不纳入本仓库 CC BY-NC 4.0
+images/05-circuit-and-light-layout.png,TVA工牌/05 学习过程/261221 原理图/05 基础电路和世界树灯位.png,基础电路和世界树灯位手绘,"重新保存为 PNG 以去除 EXIF/XMP 元数据，未裁剪、未改画",本人手绘
+images/06-handdrawn-v1-v2.jpg,TVA工牌/05 学习过程/261221 原理图/06 手绘 V1 和 V2.jpg,手绘 V1 与 V2,"重新保存 JPEG 以去除 EXIF/Photoshop 元数据，未裁剪、未改画",本人手绘
+images/08-handdrawn-v3.jpg,TVA工牌/05 学习过程/261221 原理图/08 手绘 V3.jpg,手绘 V3,"重新保存 JPEG 以去除 EXIF/Photoshop 元数据，未裁剪、未改画",本人手绘
+images/12-red-line-guess.jpg,TVA工牌/05 学习过程/261221 原理图/12 红线电流猜想.jpg,红线电流猜想批注,"重新保存 JPEG 以去除 EXIF/Photoshop 元数据，未裁剪、未改画",当时的问题记录，不是最终布线
+images/14-schematic-drc-first.png,TVA工牌/05 学习过程/261221 原理图/14 原理图 DRC 首次检查.png,原理图第一次 DRC,"重新保存为 PNG 以去除元数据，未裁剪、未改画",0 错误、15 警告
+images/15-schematic-drc-recheck.png,TVA工牌/05 学习过程/261221 原理图/15 网格修正后 DRC 复查.png,原理图网格修正后 DRC 复查,"重新保存为 PNG 以去除元数据，未裁剪、未改画",0 错误、1 警告
+images/16-imported-parts-and-airwires.png,TVA工牌/05 学习过程/261221 PCB/16 导入元件与飞线.png,PCB 导入元件与飞线,"重新保存为 PNG 以去除元数据，未裁剪、未改画",布局阶段
+images/18-tree-and-five-leds-trial.png,TVA工牌/05 学习过程/261221 PCB/18 世界树与五颗灯试排.png,PCB 世界树与五颗灯试排,"重新保存为 PNG 以去除元数据，未裁剪、未改画",布局阶段
+images/20-corner-holes-and-nano.png,TVA工牌/05 学习过程/261221 PCB/20 四角安装孔与 Nano 调整.png,PCB 四角安装孔与 Nano 调整,"重新保存为 PNG 以去除元数据，未裁剪、未改画",布局阶段
+images/21-layered-routing.svg,TVA工牌/05 学习过程/261221 PCB/21 世界树分层走线讲解.svg,世界树分层走线讲解,"原样复制；已检查为纯矢量，无脚本、外链、注释或元数据",只强调重点走线，不是完整布线图
+images/design-front-back.png,TVA工牌/Loki_工牌优化_双面示意.png,优化版双面设计示意,"重新保存为 PNG 以去除元数据，未裁剪、未改画",设计示意，不是实物照片或制板结果

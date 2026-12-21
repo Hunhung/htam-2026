@@ -47,6 +47,16 @@ A self-initiated practice, not an assigned course brief. Starting from zero with
 
 > Status: the digital design loop is complete, with PCB DRC at 126 checks and 0 problems; the board has not been fabricated, powered or simulated, and the H1 device-standardisation warning is still to be dealt with.
 
+## TVA badge PCB learning record (assignment number pending)
+
+261221 · From hand-drawn circuits to a world-tree PCB
+
+[中文记录](assignments/tva-pcb/README.md) · [English record](assignments/tva-pcb/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/tva-pcb/tva-261221-bilingual-review.html)
+
+The record first revisits the Arduino Nano breakout board made with the teacher on the morning of 261215, then follows the TVA badge from hand-drawn V1–V3 and the schematic through PCB placement and layered routing. It includes notes on WorkBuddy's and Codex's assistance and engineering reference tables from the final project.
+
+> Status: PCB DRC in the optimized version shows 126 checks with no problems found; one schematic warning remains. The board has not been fabricated or powered, the lighting behaviour is still an idea, the enclosure only has reserved mounting holes, and no instructor review conclusion was provided.
+
 ## License
 
 Content in this repository is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
