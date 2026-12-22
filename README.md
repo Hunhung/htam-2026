@@ -49,7 +49,7 @@
 
 ## 第六次作业：TVA 工牌 PCB 学习记录
 
-261221 · 从手绘电路到世界树 PCB
+2026.12.21 · 从手绘电路到世界树 PCB
 
 [中文记录](assignments/assignment-06/README.md) · [English](assignments/assignment-06/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-06/tva-261221-bilingual-review.html)
 
