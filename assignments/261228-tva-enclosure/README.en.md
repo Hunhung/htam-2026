@@ -6,21 +6,21 @@
 
 [Earlier PCB design record](../assignment-06/README.en.md)
 
-## Ordering the PCB
+## 1. Ordering the PCB
 
-I ordered the PCB after running the design-rule check. I chose a 1.6 mm green board with an OSP finish because that option let me try the fabrication service with a free sample. When the boards arrived, I used a bare board to check whether the four mounting holes lined up with the enclosure.
+Last class I made the PCB and ran DRC. Once the checks looked fine, I ordered it. I chose OSP because it was eligible for free sampling, so I got to try ordering a PCB for free. The board was 1.6 mm thick.
 
 ![PCB order options showing lead-free OSP and full electrical testing](images/261228/pcb-order-options.png)
 
 **Figure 01 | PCB order options showing lead-free OSP and full electrical testing.**
 
-## From a heart-shaped button to a simpler badge case
+## 2. Enclosure concept and simplification
 
-My first sketches had Loki's horns and a heart-shaped button at the roots of the World Tree. I imagined holding the heart down to light the LEDs in sequence.
+For the enclosure, I originally wanted to include some Loki elements and drew a sketch by hand. The basic idea was a protective case for a badge, with a heart-shaped button in the button position. It would represent the heart of the World Tree and Loki’s heart. Holding it down would gradually light the LEDs on the World Tree PCB in sequence.
 
-For the first build, I used two printed bars to hold the PCB at its four corners, leaving the tree silkscreen visible. A transparent acrylic panel protects the badge face. The panel follows the outline of the printed frame, which has a lanyard loop at the top.
+I later simplified the enclosure while keeping the protective badge case idea. For the first attempt I took out the complicated button housing and the Loki helmet horns. I made a simple enclosure with two retaining bars at the screws to secure the PCB. This protects the board and its components while keeping the World Tree silkscreen visible. A transparent acrylic panel protects the badge face. The panel and the 3D-printed case have the same outline, giving the badge a neat appearance. I also added a lanyard loop to the case, so I could put a strap on it and wear it around my neck like a real badge.
 
-The PCB already had four 3.2 mm mounting holes. I carried those positions through the frame, bars and front panel. When I switched from 2 to 3 mm acrylic, I shortened the rear frame and the bar feet by 1 mm at the same interface, taking 1 mm out of the assembled stack. Four M3×20 screws enter from the World Tree side and the nuts sit on the badge face.
+The PCB already had mounting holes at the four corners of its rounded rectangle, so the case and the acrylic panel also needed mounting holes. With the 3 mm acrylic, the 1.6 mm PCB and space for the Arduino Nano in mind, I chose and bought 20 mm screws, M3×20. M3 means a nominal diameter of 3 mm, corresponding to the mounting holes I had made with a radius of 1.6 mm.
 
 ![Early enclosure sketch with Loki horns](images/261228/enclosure-sketch.jpg)
 
@@ -34,11 +34,11 @@ The PCB already had four 3.2 mm mounting holes. I carried those positions throug
 
 **Figure 04 | Sketch of the simplified frame with a lanyard loop.**
 
-## Laser-cutting the acrylic faceplate
+## 3. Laser-cutting the acrylic faceplate
 
-I used the layout workflow from the cardboard assignment for the rounded panel and its four holes. With clear acrylic, the distance measurement needed more attention.
+Cutting acrylic followed much the same workflow as cutting corrugated cardboard last time. My outline was simple, just a regular rounded rectangle, so the mounting holes and corner radii had to be consistent. But when I used the xTool laser cutter, I ran into something new. I was told to peel off the acrylic protective film because it could be hazardous during cutting. I had previously cut acrylic with the film on, so I was unsure about this. Perhaps the machines were different, or perhaps my earlier practice had been incorrect.
 
-On my first cut I removed the protective film and used automatic measurement. The edges came out scorched. Saverio explained that the reading had picked up a surface below the clear sheet. For the second attempt, I used an opaque sheet of paper as the target under his guidance. The manual reading at that point was 40.1 mm. I removed the paper before cutting. That distance was specific to this setup. I followed the lab's instructions for handling the protective film.
+For the first cut, I peeled off the film, ran the automatic distance measurement and started cutting. The cut edges came out scorched. Saverio explained that with the film removed, the sheet was so clear that the machine measured down to the bottom rather than to the acrylic surface. He explained that the resulting nozzle distance was too close and could scorch the material. He suggested putting an opaque sheet of paper on the acrylic for the measurement. I selected manual measurement, picked a point on the paper and got a reading of 40.1 mm. I removed the paper after measuring and then cut again, avoiding the distance error from the first attempt.
 
 ![Laser software layout for the rounded four-hole faceplate](images/261228/acrylic-cut-layout.png)
 
@@ -60,9 +60,11 @@ On my first cut I removed the protective film and used automatic measurement. Th
 
 **Figure 09 | Stock and cut outlines inside the laser cutter.**
 
-## Printing and test fitting
+## 4. 3D printing and test fitting
 
-I put the frame and both bars on the same H2D plate in Bambu Studio. The badge face of the frame rested on the bed. The broad faces of the bars went down with their round feet pointing up. The slice preview also showed the side notch that gives the Nano's USB plug clearance.
+3D printing was much the same as last time. I chose an orientation with forces and strength in mind. In this case, putting the face with the largest area on the bottom worked well.
+
+The first test print and cut came out well. When I put the parts together with the PCB, all the mounting holes lined up and the screws fit. So I wanted to add a shape to the upper retaining bar to return to the idea of Loki’s helmet horns. I was pleased that the green solder mask and yellow enclosure worked well with Loki’s colours. The result was simple, but it was an interesting attempt for me.
 
 ![The frame and both retaining bars arranged on one H2D plate](images/261228/h2d-arrangement.png)
 
@@ -76,15 +78,11 @@ I put the frame and both bars on the same H2D plate in Bambu Studio. The badge f
 
 **Figure 12 | Export menu for the sliced plate.**
 
-The printed frame, acrylic and bare PCB lined up at all four holes, and the screws went through. I liked how the actual green solder mask and yellow frame brought Loki's colours into the build.
-
 ![First physical fit of the bare PCB, yellow frame and bars](images/261228/assembled-back.jpg)
 
 **Figure 13 | First physical fit of the bare PCB, yellow frame and bars.**
 
-## Bringing the horns back on the upper bar
-
-After the first fit, I sketched the horns over a photo to see if I could bring back the helmet shape by replacing only the upper bar. I tried projecting the horns from the outer face of the bar and then reduced the curl at their tips. The mounting holes, feet and original lanyard loop stay in place. The horn update reached the modelling and slicing stage. The physical photo shows the bare-board fit before the horns were added. Soldering, power-on and lighting tests are reserved for a later entry.
+## 5. Upper bar horn sketches and slicing
 
 ![Hand-drawn horn placement over the assembly photo](images/261228/horn-markup.jpg)
 
