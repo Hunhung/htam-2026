@@ -2,7 +2,7 @@
 
 [中文](README.md) | [English](README.en.md)
 
-[Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/261228-tva-enclosure/tva-261228-bilingual-review.html)
+[Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-07/tva-261228-bilingual-review.html)
 
 [Earlier PCB design record](../assignment-06/README.en.md)
 

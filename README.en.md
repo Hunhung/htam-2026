@@ -61,7 +61,7 @@ The record first revisits the Arduino Nano breakout board made with the teacher 
 
 261228 · Enclosure fabrication and fit test
 
-[中文记录](assignments/261228-tva-enclosure/README.md) · [English](assignments/261228-tva-enclosure/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/261228-tva-enclosure/tva-261228-bilingual-review.html)
+[中文记录](assignments/assignment-07/README.md) · [English](assignments/assignment-07/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-07/tva-261228-bilingual-review.html)
 
 The record follows PCB ordering, enclosure simplification, focus measurement for laser-cut acrylic, 3D printing, the bare-board fit test and horn revisions.
 

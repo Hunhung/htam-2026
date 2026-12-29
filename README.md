@@ -61,7 +61,7 @@
 
 261228 · 外壳制作与试装
 
-[中文记录](assignments/261228-tva-enclosure/README.md) · [English](assignments/261228-tva-enclosure/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/261228-tva-enclosure/tva-261228-bilingual-review.html)
+[中文记录](assignments/assignment-07/README.md) · [English](assignments/assignment-07/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-07/tva-261228-bilingual-review.html)
 
 记录 PCB 下单、外壳简化、透明亚克力切割时的测距调整，以及 3D 打印、裸板试装和双角迭代。
 
