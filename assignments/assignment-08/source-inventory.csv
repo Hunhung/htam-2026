@@ -1,0 +1,18 @@
+﻿章节,仓库路径,桌面项目内原始路径,画面内容
+02,images/261229/01-parts-before-soldering.jpg,补充照片/211ad372c29064f792531406a500fb37.jpg,焊接前的排针和元件
+02,images/261229/02-pcb-and-loose-components.jpg,补充照片/28a0c0b71411973011cb7fb22131195a.jpg,PCB 和待焊元件
+02,images/261229/03-soldering-in-class.jpg,补充照片/e1b2bb598ea24b0fbe15821883d91cd7.jpg,课堂上用烙铁焊接 PCB
+02,images/261229/04-pcb-soldering-progress.jpg,补充照片/4d73f8c4e67a6cfde6df3c251b5ec96f.jpg,PCB 焊接过程中的板面
+03,images/261229/05-nano-fitted-on-pcb.jpg,补充照片/7d6ebbff7ebe34d3fdd09f554a54825a.jpg,插上 Arduino Nano 后的板面
+03,images/261229/06-nano-and-pcb-detail.jpg,补充照片/c8237830a60fc5934821f38b33355212.jpg,Nano 和板面近照
+03,images/261229/07-nano-power-indicator.jpg,补充照片/bcb1e0773dcef663b734d7be8477e44c.jpg,USB 通电后 Nano 指示灯亮
+03,images/261229/08-usb-connected-pcb.jpg,补充照片/736bf37d29761ca0dfbc827dc2c51881.jpg,USB 连接电脑时的 PCB
+03,images/261229/09-arduino-ide-and-pcb.jpg,补充照片/073f360a086fea8157589eafbb0ffb86.jpg,Arduino IDE 与 PCB 同框
+04,images/261229/10-initial-sketch.png,补充照片/ScreenShot_2026-12-29_122350_301.png,Arduino IDE 中的初版代码
+04,images/261229/11-board-selection.png,补充照片/屏幕截图 2026-12-29 122456.png,Arduino Nano 开发板选择菜单
+04,images/261229/12-verified-compile.png,补充照片/ScreenShot_2026-12-29_122611_901.png,初版固件通过 Verify，输出存储空间统计
+04,images/261229/13-upload-not-in-sync.png,补充照片/ScreenShot_2026-12-29_122752_070.png,COM3 初次上传未同步
+04,images/261229/14-old-bootloader-option.png,补充照片/屏幕截图 2026-12-29 122819.png,处理器菜单显示 Old Bootloader 选项
+04,images/261229/15-ide-after-upload-retry.png,补充照片/ScreenShot_2026-12-29_122911_324.png,更换处理器设置后重试的 IDE 界面
+05,videos/261229/early-led-test.mp4,补充照片/c3a4840dc21aa465d6d3d3a53c01517e.mp4,早期灯效测试视频，早于松手后倒序熄灭的改动
+06,images/261229/16-enclosure-dry-fit.jpg,补充照片/e69336248288cd54720d1731f7961b19.jpg,PCB 和黄色外壳试放

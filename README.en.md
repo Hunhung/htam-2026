@@ -67,6 +67,12 @@ The record follows PCB ordering, enclosure simplification, focus measurement for
 
 > Status: the bare board has been test-fitted. The horn add-on is documented through modelling and slicing.
 
+## Assignment 8 | Soldering and Testing the TVA Badge
+
+261229 · Soldering, lighting tests and final assembly
+
+[中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md)
+
 ## License
 
 Content in this repository is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

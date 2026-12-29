@@ -10,3 +10,4 @@
 | 5. 自主练习：从原理图到 PCB | [嘉立创 EDA 首次学习](assignment-05/README.md) | [First schematic-to-PCB practice](assignment-05/README.en.md) |
 | 6. TVA 工牌 PCB 学习记录 | [TVA 工牌 PCB 学习记录](assignment-06/README.md) | [TVA badge PCB learning record](assignment-06/README.en.md) |
 | 7. TVA 工牌外壳制作 | [TVA 工牌外壳制作](assignment-07/README.md) | [TVA badge enclosure fabrication](assignment-07/README.en.md) |
+| 8. TVA 工牌焊接与灯效测试 | [TVA 工牌焊接与灯效测试](assignment-08/README.md) | [Soldering and testing the TVA badge](assignment-08/README.en.md) |

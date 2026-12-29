@@ -67,6 +67,12 @@
 
 > 状态：已完成裸板试装。双角记录到建模与切片。
 
+## 第八次作业：TVA 工牌焊接与灯效测试
+
+261229 · 课堂焊接、灯效测试与最终拼装
+
+[中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md)
+
 ## 许可
 
 本仓库内容采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh)（署名—非商业性使用 4.0 国际）许可：
