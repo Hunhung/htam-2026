@@ -10,9 +10,9 @@
 
 Last class I made the PCB and ran DRC. Once the checks looked fine, I ordered it. I chose OSP because it was eligible for free sampling, so I got to try ordering a PCB for free. The board was 1.6 mm thick.
 
-![PCB order options showing lead-free OSP and full electrical testing](images/261228/pcb-order-options.png)
+![PCB order specifications showing two-layer FR-4, 1.6 mm thickness, five boards, green solder mask, white silkscreen, lead-free OSP and full electrical testing](images/261228/pcb-order-options.png)
 
-**Figure 01 | PCB order options showing lead-free OSP and full electrical testing.**
+**Figure 01 | PCB order specifications showing two-layer FR-4, 1.6 mm thickness, five boards, green solder mask, white silkscreen, lead-free OSP and full electrical testing.**
 
 ## 2. Enclosure concept and simplification
 
