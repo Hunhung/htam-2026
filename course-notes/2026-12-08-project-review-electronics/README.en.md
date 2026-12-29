@@ -5,3 +5,11 @@
 [Course notes index](../README.md) · [Assignment 5](../../assignments/assignment-05/README.en.md)
 
 2026.12.08 · Week 13
+
+## 1、Cardboard Project Review
+
+## 2、Laser Cutting Recap
+
+## 3、Fundamentals of Electronic Design
+
+## 4、EasyEDA, Schematic and PCB
