@@ -4,13 +4,9 @@
 
 [Course notes index](../README.md) · [Assignment 8](../../assignments/assignment-08/README.en.md)
 
-2026.12.29 · Week 16 · Instructor: Saverio Silli
-
-This session covered PCB soldering and testing, including soldering safety, through-hole and surface-mount soldering, PCB design checks, bill of materials preparation, and testing methods.
+2026.12.29 · Week 16
 
 ## Key points
-
-![Week 16 class mind map](images/261229-mindmap.en.png)
 
 ### 1. Soldering Safety and Tools
 
