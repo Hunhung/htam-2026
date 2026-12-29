@@ -53,6 +53,8 @@ A self-initiated practice, not an assigned course brief. Starting from zero with
 
 [中文记录](assignments/assignment-06/README.md) · [English record](assignments/assignment-06/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-06/tva-261221-bilingual-review.html)
 
+[261228 TVA badge enclosure fabrication](assignments/261228-tva-enclosure/README.en.md)
+
 The record first revisits the Arduino Nano breakout board made with the teacher on the morning of 261215, then follows the TVA badge from hand-drawn V1–V3 and the schematic through PCB placement to the full-board silkscreen views, with engineering reference tables from the final project.
 
 > Status: PCB DRC in the final `Loki` project shows 126 checks with no problems found; one schematic warning remains. The board has not been fabricated or powered, the lighting behaviour is still an idea, the enclosure only has reserved mounting holes, and no instructor review conclusion was provided.

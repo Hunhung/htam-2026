@@ -9,3 +9,4 @@
 | 3–4. Laser Cutting | [激光切割：大有牌面](assignment-03-04/README.md) | [Laser Cutting: Go Big or Go Mahjong](assignment-03-04/README.en.md) |
 | 5. 自主练习：从原理图到 PCB | [嘉立创 EDA 首次学习](assignment-05/README.md) | [First schematic-to-PCB practice](assignment-05/README.en.md) |
 | 6. TVA 工牌 PCB 学习记录 | [TVA 工牌 PCB 学习记录](assignment-06/README.md) | [TVA badge PCB learning record](assignment-06/README.en.md) |
+| TVA 工牌外壳制作 | [中文](261228-tva-enclosure/README.md) | [English](261228-tva-enclosure/README.en.md) |
