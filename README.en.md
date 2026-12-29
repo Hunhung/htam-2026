@@ -71,7 +71,7 @@ The record follows PCB ordering, enclosure simplification, focus measurement for
 
 261229 · Soldering, lighting tests and final assembly
 
-[中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md)
+[中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-08/tva-261229-bilingual-review.html)
 
 ## License
 

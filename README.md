@@ -71,7 +71,7 @@
 
 261229 · 课堂焊接、灯效测试与最终拼装
 
-[中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md)
+[中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-08/tva-261229-bilingual-review.html)
 
 ## 许可
 

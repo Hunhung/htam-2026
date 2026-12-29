@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作业 8｜TVA 工牌焊接与灯效测试 · Assignment 8 | Soldering and Testing the TVA Badge</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f4f5;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.8}header{background:#fff;border-bottom:1px solid #ddd;padding:14px 24px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:15px}header span{font-size:13px;color:#555}button{font:inherit;cursor:pointer}nav.controls{display:flex;gap:7px}nav.controls button{border:1px solid #ccc;border-radius:5px;background:white;padding:5px 15px;font-size:14px}nav.controls button.active{background:#233948;color:white;border-color:#233948}main{max-width:1100px;margin:22px auto;padding:0 20px 40px}.document{background:white;padding:38px 52px;box-shadow:0 1px 5px #0000000d}h1{font-size:29px;line-height:1.4;margin:0 0 8px;letter-spacing:-.3px}h2{font-size:21px;line-height:1.5;margin:36px 0 13px}p{margin:10px 0 18px}.date,.small{font-size:13px;color:#666}a{color:#245e7d;text-underline-offset:3px}.contents{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:13px;margin:24px 0 30px}.contents a{color:#555}section{scroll-margin-top:100px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 28px}.gallery figure:only-child{max-width:500px}figure{margin:0;min-width:0}.image-button{border:0;background:#f1f1f1;display:block;width:100%;height:330px;padding:10px}.image-button img{display:block;max-height:100%;max-width:100%;height:auto;width:auto;object-fit:contain;margin:auto}figcaption{font-size:13px;line-height:1.6;color:#555;margin:9px 0 0}table{border-collapse:collapse;width:100%;margin:17px 0 24px;font-size:14px}th,td{border:1px solid #d6dce0;text-align:left;padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef2f4;font-weight:600}code{font-family:Consolas,monospace;font-size:.92em;background:#f1f1f1;padding:1px 4px}li{margin-bottom:10px}details{margin:24px 0;border-top:1px solid #ddd;padding-top:14px}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.65;background:#f7f7f7;padding:18px}input{display:block;width:100%;padding:10px;margin-top:7px;font:inherit;border:1px solid #aaa;border-radius:4px}.table-scroll{overflow:auto;max-height:580px}.table-scroll table{min-width:950px;font-size:12px}.table-scroll th{position:sticky;top:0}dialog{padding:18px;border:1px solid #bbb;max-width:95vw;max-height:95vh;background:#fff}dialog::backdrop{background:#0009}dialog img{max-width:88vw;max-height:82vh;object-fit:contain;display:block;margin:15px auto 0}dialog button{float:right;border:1px solid #bbb;background:white;border-radius:3px;padding:3px 10px}[hidden]{display:none!important}@media(max-width:700px){main{padding:0;margin:0}.document{padding:25px 20px}h1{font-size:25px}h2{font-size:19px}.gallery{grid-template-columns:1fr}.image-button{height:370px}header{position:relative;padding:13px 17px}}@media print{header{position:static}.document{box-shadow:none;padding:0}body{background:white}.image-button{height:230px}section,figure,table{break-inside:avoid}main{padding:0}nav.contents,nav.controls,dialog{display:none}}
+.more-photos{margin:18px 0 24px}.more-photos summary{font-size:14px;color:#555;font-weight:400}.date{margin-top:5px}.contents{padding-bottom:15px;border-bottom:1px solid #e4e6e8}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #245e7d;outline-offset:4px}dialog figcaption{clear:both}dialog{max-width:96vw} .lightbox-close{position:sticky;top:0} @media print{details:not([open]){display:none}}
+pre{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.5;background:#f7f8f9;border:1px solid #e3e6e8;border-radius:4px;padding:14px 16px;margin:18px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none}pre code{font-family:inherit;background:none;padding:0;font-size:inherit}code{font-family:Consolas,monospace;background:#f1f2f3;padding:1px 5px;border-radius:3px;font-size:.92em}blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid #d5dce2;background:#fafbfc;color:#3d4650}blockquote p{margin:6px 0}</style>
+<style>h2[id],h3[id]{scroll-margin-top:100px}
+.contents a.toc-sub{margin-left:14px;color:#6a747c}
+.contents a.toc-sub::before{content:"↳ ";color:#9aa4ab}
+.gallery.single{display:block;max-width:920px;margin-left:auto;margin-right:auto}
+.gallery.single figure:only-child{max-width:none}
+.gallery.single .image-button{height:auto;min-height:0;padding:12px;background:#f6f7f8}
+.gallery.single .image-button img{max-height:640px;max-width:100%;width:auto;height:auto}
+.gallery.portrait{grid-template-columns:repeat(2,minmax(0,430px));justify-content:center}
+.gallery.portrait .image-button{height:560px;background:#f6f7f8;padding:10px}
+.gallery:not(.single)>figure:last-child:nth-child(odd){grid-column:1/-1;max-width:680px;width:100%;margin-left:auto;margin-right:auto}
+.document figure{margin-top:24px;margin-bottom:28px}
+.document figcaption strong{color:#39454e}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:17px 0 24px}
+.table-wrap table{min-width:680px;margin:0}
+.table-wrap:focus-visible{outline:2px solid #245e7d;outline-offset:4px}
+@media(max-width:700px){h1{font-size:23px}.contents a.toc-sub{margin-left:8px}.gallery.portrait{grid-template-columns:1fr}.gallery .image-button,.gallery.portrait .image-button{height:auto;min-height:0;padding:5px}.gallery .image-button img{max-height:none}.document figure{margin-top:20px;margin-bottom:24px}}</style>
+<style>.video-figure{margin:20px 0 28px}.video-figure video{display:block;width:min(100%,360px);height:auto;aspect-ratio:9/16;background:#111}</style>
+</head>
+<body>
+<header><strong>作业 8 · TVA 工牌焊接与灯效测试</strong><nav class="controls"><button data-view="zh" class="active" aria-pressed="true">中文</button><button data-view="en" aria-pressed="false">English</button></nav></header>
+<main>
+<article class="document" id="doc-zh"><h1>261229 制造万物 课程 焊接</h1>
+<nav class="contents" aria-label="Contents"><a href="#zh-1">1. 课堂焊接</a><a href="#zh-2">2. 安装 Nano 与冒烟测试</a><a href="#zh-3">3. 编译、烧录与排错</a><a href="#zh-4">4. 灯效调试</a><a href="#zh-5">5. Loki 证件照</a><a href="#zh-6">6. 外壳组装与挂绳</a></nav>
+<h2 id="zh-1">1. 课堂焊接</h2>
+<p>今天课上做了焊接，把电子元件焊接到了板子上。这个内容我在高中学习过，所以还听有经验的，不过贴片的焊接并没有学习过，所以把这个很小的元件焊接上去的过程对我来说非常有趣。</p>
+<p>Arduino Nano的引脚没有直接焊接在PCB板上面，而是选择了用排母，这样如果nano出现故障了可以更换。从背面焊接引脚的时候，需要注意适当的量的焊锡。我设计的电子原件都放在了宇宙树的那一面，都是贴片的元件。贴片的元件焊接方式和金属脚不同，贴片的元件需要先在一个焊盘上上一点锡，再把这点锡熔开，然后一边用镊子调整一边先固定住一头，再去焊接另一头，最后调整两端，这一片元件就算焊好了。<br>LED灯需要注意正负极，元件的底部有标识符号，但是我的PCB板上的标识不够明显，所以我还重新打开了嘉立创里面的图纸进行确认，不过这个也可以通过辨认GND来辨认哪边是负极。不过我认为，下一次如果还需要做极性的元件，我会在pcb板的制作的时候就注意加上一个更加鲜明的标志，这样可以减少后期安装的麻烦。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="焊接前的排母和贴片元件"><img src="images/261229/01-parts-before-soldering.jpg" alt="焊接前的排母和贴片元件" loading="lazy"></button><figcaption>图 01｜焊接前的排母和贴片元件。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="PCB 和待焊元件"><img src="images/261229/02-pcb-and-loose-components.jpg" alt="PCB 和待焊元件" loading="lazy"></button><figcaption>图 02｜PCB 和待焊元件。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="课堂上用烙铁焊接 PCB"><img src="images/261229/03-soldering-in-class.jpg" alt="课堂上用烙铁焊接 PCB" loading="lazy"></button><figcaption>图 03｜课堂上用烙铁焊接 PCB。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="PCB 焊接过程中的板面"><img src="images/261229/04-pcb-soldering-progress.jpg" alt="PCB 焊接过程中的板面" loading="lazy"></button><figcaption>图 04｜PCB 焊接过程中的板面。</figcaption></figure></div>
+<h2 id="zh-2">2. 安装 Nano 与冒烟测试</h2>
+<p>焊接完成后就插上了Arduino nano，nano的金属脚已经有一点歪了，不过用镊子扳回来了。首先需要先进行冒烟测试。连接到电源之后（这里我连接了我的电脑，老师在上课的时候展示用了一个充电宝，但是充电宝并不是一个非常理想的电源），能看到我的nano板子上的电源指示灯亮了，还有一个板子上的led灯也亮了，这是正确的，这个灯在上传之前确实是会常亮，上传了代码之后就不会常亮了。冒烟测试正常通过了。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="插上 Arduino Nano 后的板面"><img src="images/261229/05-nano-fitted-on-pcb.jpg" alt="插上 Arduino Nano 后的板面" loading="lazy"></button><figcaption>图 05｜插上 Arduino Nano 后的板面。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Nano 和板面近照"><img src="images/261229/06-nano-and-pcb-detail.jpg" alt="Nano 和板面近照" loading="lazy"></button><figcaption>图 06｜Nano 和板面近照。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="USB 通电后 Nano 指示灯亮"><img src="images/261229/07-nano-power-indicator.jpg" alt="USB 通电后 Nano 指示灯亮" loading="lazy"></button><figcaption>图 07｜USB 通电后 Nano 指示灯亮。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="USB 连接电脑时的 PCB"><img src="images/261229/08-usb-connected-pcb.jpg" alt="USB 连接电脑时的 PCB" loading="lazy"></button><figcaption>图 08｜USB 连接电脑时的 PCB。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Arduino IDE 与 PCB 同框"><img src="images/261229/09-arduino-ide-and-pcb.jpg" alt="Arduino IDE 与 PCB 同框" loading="lazy"></button><figcaption>图 09｜Arduino IDE 与 PCB 同框。</figcaption></figure></div>
+<h2 id="zh-3">3. 编译、烧录与排错</h2>
+<p>Arduino里面需要选择Arduino Nano，port也要选择对应的接口，这些操作和以前使用Arduino Uno都是一样的。完成代码之后，Verify检查没有问题，但是Upload的时候出错了，所以Processor从ATmega328P修改成了ATmega328P (Old Bootloader)，这样就成功上传了。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Arduino IDE 中的初版代码"><img src="images/261229/10-initial-sketch.png" alt="Arduino IDE 中的初版代码" loading="lazy"></button><figcaption>图 10｜Arduino IDE 中的初版代码。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Arduino Nano 开发板选择菜单"><img src="images/261229/11-board-selection.png" alt="Arduino Nano 开发板选择菜单" loading="lazy"></button><figcaption>图 11｜Arduino Nano 开发板选择菜单。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="初版固件通过 Verify，输出存储空间统计"><img src="images/261229/12-verified-compile.png" alt="初版固件通过 Verify，输出存储空间统计" loading="lazy"></button><figcaption>图 12｜初版固件通过 Verify，输出存储空间统计。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="COM3 初次上传未同步"><img src="images/261229/13-upload-not-in-sync.png" alt="COM3 初次上传未同步" loading="lazy"></button><figcaption>图 13｜COM3 初次上传未同步。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="处理器菜单显示 Old Bootloader 选项"><img src="images/261229/14-old-bootloader-option.png" alt="处理器菜单显示 Old Bootloader 选项" loading="lazy"></button><figcaption>图 14｜处理器菜单显示 Old Bootloader 选项。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="更换处理器设置后重试的 IDE 界面"><img src="images/261229/15-ide-after-upload-retry.png" alt="更换处理器设置后重试的 IDE 界面" loading="lazy"></button><figcaption>图 15｜更换处理器设置后重试的 IDE 界面。</figcaption></figure></div>
+<h2 id="zh-4">4. 灯效调试</h2>
+<p>灯从树干最低端开始亮，其次是树干的中部，最后是树冠；在熄灭的时候也会按照顺序熄灭，和我最初的概念是吻合的，关于宇宙之树的。一开始设计的间隔0.4s，但是节奏太快了，很难表现出来树的生长的感觉，所以最后把灯光的发光的间调整到了0.8s。</p>
+<figure class="video-figure"><video controls playsinline preload="none" width="360" height="640" aria-label="视频 01｜早期灯效测试（倒序熄灯改动前）"><source src="videos/261229/early-led-test-h264.mp4" type="video/mp4"><a href="videos/261229/early-led-test-h264.mp4">打开或下载视频</a></video><figcaption>视频 01｜早期灯效测试（倒序熄灯改动前） · <a href="videos/261229/early-led-test-h264.mp4">打开或下载视频</a></figcaption></figure>
+<p><a href="firmware/world_tree/world_tree.ino">最终版 Arduino 固件</a></p>
+<h2 id="zh-5">5. Loki 证件照</h2>
+<p>所有零件都完成之后，我在证件的那一面，计划贴上一张Loki的证件照，以达到更加还原的效果。由于背面有nano的排母的金属脚的焊点，所以需要一定高度来跨过这个焊点。我打印了27*34mm的贴纸，用有一定厚度（1-2mm）的透明亚克力胶占在了证件照的位置，也和焊点没有冲突，效果很不错。</p>
+<h2 id="zh-6">6. 外壳组装与挂绳</h2>
+<p>最终安装就是按照计划把四个M3*20的螺丝安装在四角就好了。为了模仿工牌的样子，我还加了一个挂绳，成品我很喜欢！</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="最终组装前，PCB 在黄色外壳中的试装"><img src="images/261229/16-enclosure-dry-fit.jpg" alt="最终组装前，PCB 在黄色外壳中的试装" loading="lazy"></button><figcaption>图 16｜最终组装前，PCB 在黄色外壳中的试装。</figcaption></figure></div>
+</article>
+<article class="document" id="doc-en" hidden><h1>261229 How Things Are Made: Soldering Workshop</h1>
+<nav class="contents" aria-label="Contents"><a href="#en-1">1. In-class soldering</a><a href="#en-2">2. Installing the Nano and smoke testing</a><a href="#en-3">3. Compiling, uploading and troubleshooting</a><a href="#en-4">4. Lighting tests</a><a href="#en-5">5. Loki ID photo</a><a href="#en-6">6. Enclosure assembly and lanyard</a></nav>
+<h2 id="en-1">1. In-class soldering</h2>
+<p>Today in class I soldered the electronic components onto the board. I learned soldering in high school, so I already had some experience. I had never soldered surface-mount parts before, though, and I found it really interesting to solder something so small onto the board.</p>
+<p>I used female headers for the Arduino Nano instead of soldering its pins directly to the PCB. That way I can replace the Nano if it fails. When soldering the pins from the back, it is important to use the right amount of solder. I placed the electronic components I designed on the World Tree side, and they are surface-mount parts. Soldering them is different from soldering metal leads through the board. You first put a little solder on one pad and reheat it. Then you position the part with tweezers and tack down one end, solder the other end, and adjust both ends to finish.<br>LEDs have a positive and a negative side, and there is a polarity mark on the underside of the component. The marks on my PCB were hard to see, so I reopened the drawings in EasyEDA to double-check. You can also trace GND to identify the negative side. Next time I use polarized components, I want to add clearer marks when I design the PCB. That would make assembly easier.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Female header and surface-mount parts before soldering"><img src="images/261229/01-parts-before-soldering.jpg" alt="Female header and surface-mount parts before soldering" loading="lazy"></button><figcaption>Figure 01 | Female header and surface-mount parts before soldering.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="PCB and loose components"><img src="images/261229/02-pcb-and-loose-components.jpg" alt="PCB and loose components" loading="lazy"></button><figcaption>Figure 02 | PCB and loose components.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Soldering the PCB in class"><img src="images/261229/03-soldering-in-class.jpg" alt="Soldering the PCB in class" loading="lazy"></button><figcaption>Figure 03 | Soldering the PCB in class.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="PCB during soldering"><img src="images/261229/04-pcb-soldering-progress.jpg" alt="PCB during soldering" loading="lazy"></button><figcaption>Figure 04 | PCB during soldering.</figcaption></figure></div>
+<h2 id="en-2">2. Installing the Nano and smoke testing</h2>
+<p>Once the soldering was finished, I plugged in the Arduino Nano. Its pins were already a little bent, but I straightened them with tweezers. The next step was a smoke test. I used my computer as the power source. The teacher demonstrated with a power bank in class, though a power bank is not an ideal power source. I could see the power indicator and another LED on the Nano light up. That was expected: the second LED stays on before the upload and no longer stays on afterwards. The smoke test passed.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Arduino Nano fitted to the PCB"><img src="images/261229/05-nano-fitted-on-pcb.jpg" alt="Arduino Nano fitted to the PCB" loading="lazy"></button><figcaption>Figure 05 | Arduino Nano fitted to the PCB.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Close-up of the Nano and PCB"><img src="images/261229/06-nano-and-pcb-detail.jpg" alt="Close-up of the Nano and PCB" loading="lazy"></button><figcaption>Figure 06 | Close-up of the Nano and PCB.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Nano power indicator illuminated over USB"><img src="images/261229/07-nano-power-indicator.jpg" alt="Nano power indicator illuminated over USB" loading="lazy"></button><figcaption>Figure 07 | Nano power indicator illuminated over USB.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="PCB connected over USB"><img src="images/261229/08-usb-connected-pcb.jpg" alt="PCB connected over USB" loading="lazy"></button><figcaption>Figure 08 | PCB connected over USB.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Arduino IDE and the PCB on the workbench"><img src="images/261229/09-arduino-ide-and-pcb.jpg" alt="Arduino IDE and the PCB on the workbench" loading="lazy"></button><figcaption>Figure 09 | Arduino IDE and the PCB on the workbench.</figcaption></figure></div>
+<h2 id="en-3">3. Compiling, uploading and troubleshooting</h2>
+<p>In Arduino IDE I had to select Arduino Nano and choose the corresponding port, just as I had previously done with the Arduino Uno. Once the code was ready, Verify ran without errors, but Upload failed. I changed Processor from ATmega328P to ATmega328P (Old Bootloader), and the code uploaded successfully.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Initial sketch in Arduino IDE"><img src="images/261229/10-initial-sketch.png" alt="Initial sketch in Arduino IDE" loading="lazy"></button><figcaption>Figure 10 | Initial sketch in Arduino IDE.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Arduino Nano board selection menu"><img src="images/261229/11-board-selection.png" alt="Arduino Nano board selection menu" loading="lazy"></button><figcaption>Figure 11 | Arduino Nano board selection menu.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Initial sketch passed Verify"><img src="images/261229/12-verified-compile.png" alt="Initial sketch passed Verify" loading="lazy"></button><figcaption>Figure 12 | Initial sketch passed Verify.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Initial upload on COM3 did not sync"><img src="images/261229/13-upload-not-in-sync.png" alt="Initial upload on COM3 did not sync" loading="lazy"></button><figcaption>Figure 13 | Initial upload on COM3 did not sync.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Processor menu with the Old Bootloader option"><img src="images/261229/14-old-bootloader-option.png" alt="Processor menu with the Old Bootloader option" loading="lazy"></button><figcaption>Figure 14 | Processor menu with the Old Bootloader option.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Arduino IDE after retrying the upload"><img src="images/261229/15-ide-after-upload-retry.png" alt="Arduino IDE after retrying the upload" loading="lazy"></button><figcaption>Figure 15 | Arduino IDE after retrying the upload.</figcaption></figure></div>
+<h2 id="en-4">4. Lighting tests</h2>
+<p>The lights start at the foot of the trunk, then move to the middle of the trunk and finally to the canopy. They go out in sequence too, which fits my original concept for the World Tree. I started with a 0.4-second interval, but it felt too fast to convey the tree growing, so I increased the interval to 0.8 seconds.</p>
+<figure class="video-figure"><video controls playsinline preload="none" width="360" height="640" aria-label="Video 01 | Early lighting test before reverse shutoff was added"><source src="videos/261229/early-led-test-h264.mp4" type="video/mp4"><a href="videos/261229/early-led-test-h264.mp4">Open or download the video</a></video><figcaption>Video 01 | Early lighting test before reverse shutoff was added · <a href="videos/261229/early-led-test-h264.mp4">Open or download the video</a></figcaption></figure>
+<p><a href="firmware/world_tree/world_tree.ino">Final Arduino sketch</a></p>
+<h2 id="en-5">5. Loki ID photo</h2>
+<p>Once all the parts were ready, I wanted to put an ID photo of Loki on the badge side so it would look more like the original. The solder joints for the Nano’s female headers stick out on the back, so the photo needed to sit high enough to clear them. I printed a 27 × 34 mm sticker and used transparent acrylic adhesive about 1–2 mm thick to attach it in the photo area. It cleared the solder joints and looked good.</p>
+<h2 id="en-6">6. Enclosure assembly and lanyard</h2>
+<p>For the final assembly, I followed the plan and fitted one M3 × 20 screw in each corner. I also added a lanyard to make it look like a real badge. I really like how it turned out!</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Dry fit of the PCB in the yellow enclosure before final assembly"><img src="images/261229/16-enclosure-dry-fit.jpg" alt="Dry fit of the PCB in the yellow enclosure before final assembly" loading="lazy"></button><figcaption>Figure 16 | Dry fit of the PCB in the yellow enclosure before final assembly.</figcaption></figure></div>
+</article>
+</main>
+<dialog><button type="button" aria-label="关闭图片 Close image">关闭 Close</button><img alt=""></dialog>
+<script>
+const docs=["zh","en"];
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
+const view=b.dataset.view;
+document.querySelectorAll("video").forEach(video=>video.pause());
+docs.forEach(id=>document.getElementById("doc-"+id).hidden=id!==view);
+document.querySelectorAll("[data-view]").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on));});
+document.documentElement.lang=view==="en"?"en":"zh-CN";
+window.scrollTo({top:0,behavior:"instant"});
+}));
+const dialog=document.querySelector("dialog");
+document.querySelectorAll(".image-button").forEach(b=>b.addEventListener("click",()=>{
+dialog.querySelector("img").src=b.querySelector("img").src;
+dialog.querySelector("img").alt=b.getAttribute("aria-label");
+dialog.showModal();
+}));
+dialog.querySelector("button").onclick=()=>dialog.close();
+dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+</script>
+</body>
+</html>
