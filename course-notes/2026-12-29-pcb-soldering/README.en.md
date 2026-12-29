@@ -1,4 +1,4 @@
-# 261229 How Things Are Made — Class Notes | PCB Soldering, Inspection and Testing
+# 261229 How Things Are Made — Class Notes | PCB Soldering and Testing
 
 [中文](README.md) · [English](README.en.md)
 
@@ -6,24 +6,37 @@
 
 2026.12.29 · Week 16
 
-## Key points
+## 1、Soldering Safety and Tools
+1、A soldering iron tip can reach about 400°C; hold the handle and do not touch the metal tip.<br>
+2、Return the iron to its stand when not in use; switch it off before leaving the work area.<br>
+3、Keep the tip clean and shiny with a wet sponge or copper wool.<br>
+&emsp;&emsp;① A dirty tip obstructs heat transfer.<br>
+&emsp;&emsp;② A dry sponge damages the tip.
 
-### 1. Soldering Safety and Tools
+## 2、Solder and Hand Soldering
+1、Solder: a soft alloy containing rosin flux; long component leads may be trimmed.<br>
+2、Hand soldering<br>
+&emsp;&emsp;① Heating: heat the pad and lead together with the iron.<br>
+&emsp;&emsp;② Feeding solder: feed solder at the junction of the iron tip, pad and lead, not directly onto the iron.<br>
+&emsp;&emsp;③ Judging the joint: a good joint is shiny and volcano-shaped; excessive solder, a dull surface or a cold joint weakens the connection.
 
-A soldering iron tip can reach about 400°C. Hold the iron by its handle and never touch the metal tip. Return the iron to its stand when not in use and switch it off before leaving the work area. Keep the tip clean and shiny with a wet sponge or copper wool; a dry sponge can damage the tip, and a dirty tip obstructs heat transfer.
+## 3、Through-Hole and SMD Soldering
+1、Through-hole<br>
+&emsp;&emsp;① Check the PCB side; use tape to hold components in place.<br>
+&emsp;&emsp;② Heat the pad and lead, then feed solder.<br>
+2、SMD<br>
+&emsp;&emsp;① Pre-tin one pad with a small amount of solder, place the component and reflow to fix it.<br>
+&emsp;&emsp;② Solder the other pad, then reflow the first pad and add a little solder.<br>
+3、Polarized components (such as LEDs): check the PCB silkscreen before soldering.
 
-### 2. Solder and Hand Soldering
+## 4、BOM and Parts Preparation
+1、Prepare a paper BOM first.<br>
+2、List the Arduino, pin headers, resistors, LEDs and other parts with quantities.<br>
+3、Count and collect parts by group according to the BOM before starting soldering.
 
-Solder is a soft alloy containing rosin flux, which helps it flow; long component leads may be trimmed as needed. For through-hole soldering, the iron heats the PCB pad and component lead together. Feed solder at the junction of the iron tip, pad and lead, not directly onto the iron. A good joint is shiny and volcano-shaped; excessive solder, a dull surface or a cold joint can weaken the connection.
-
-### 3. Through-Hole and SMD Soldering
-
-Before soldering through-hole parts, check the board side and use tape to hold components in place. Keep the tip clean, heat the pad and lead, then feed solder. For surface-mount parts, pre-tin one pad with a small amount of solder, place the component and reflow the joint to fix it, then solder the other pad, reflow the first pad and add a little solder. Check the polarity of LEDs and other polarized parts against the PCB silkscreen.
-
-### 4. BOM and Parts Preparation
-
-Before soldering, prepare a bill of materials (BOM) listing the Arduino, pin headers, resistors, LEDs and other parts with quantities. Count and collect the parts by group according to the list before starting work.
-
-### 5. Testing and Troubleshooting
-
-On first power-up, perform a smoke test and watch for smoke or an abnormal smell. If the power indicator LED lights, the supply circuit is usually free of an obvious short. An infrared camera can locate local overheating and help identify a short circuit. If Arduino code fails to upload, try selecting “ATmega328P (Old Bootloader)” in the IDE processor menu.
+## 5、Testing and Troubleshooting
+1、First power-up: smoke test<br>
+&emsp;&emsp;① Power indicator LED on → no obvious short in the supply circuit.<br>
+&emsp;&emsp;② Watch for smoke or an abnormal smell.<br>
+2、Infrared camera → locate local overheating → usually indicates a short circuit.<br>
+3、Arduino upload failure → try ATmega328P (Old Bootloader) in the IDE processor menu.

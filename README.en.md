@@ -7,7 +7,7 @@
 | Course notes and reflections | [course-notes](course-notes/README.en.md) |
 | Assignment records | [assignments](assignments/README.en.md) |
 
-## Course notes: PCB Soldering, Inspection and Testing
+## Course notes: PCB Soldering and Testing
 
 2026.12.29 · Week 16
 

@@ -7,7 +7,7 @@
 | 课程笔记与心得 / Course notes and reflections | [course-notes](course-notes/README.md) |
 | 作业完成记录 / Assignment records | [assignments](assignments/) |
 
-## 课程记录：PCB 焊接、检查与测试
+## 课程记录：PCB 焊接与测试
 
 2026.12.29 · 第 16 周
 
