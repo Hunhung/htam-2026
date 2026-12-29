@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作业 7｜TVA 工牌外壳制作 · Assignment 7 | TVA Badge Enclosure Fabrication</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f4f5;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.8}header{background:#fff;border-bottom:1px solid #ddd;padding:14px 24px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:15px}header span{font-size:13px;color:#555}button{font:inherit;cursor:pointer}nav.controls{display:flex;gap:7px}nav.controls button{border:1px solid #ccc;border-radius:5px;background:white;padding:5px 15px;font-size:14px}nav.controls button.active{background:#233948;color:white;border-color:#233948}main{max-width:1100px;margin:22px auto;padding:0 20px 40px}.document{background:white;padding:38px 52px;box-shadow:0 1px 5px #0000000d}h1{font-size:29px;line-height:1.4;margin:0 0 8px;letter-spacing:-.3px}h2{font-size:21px;line-height:1.5;margin:36px 0 13px}p{margin:10px 0 18px}.date,.small{font-size:13px;color:#666}a{color:#245e7d;text-underline-offset:3px}.contents{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:13px;margin:24px 0 30px}.contents a{color:#555}section{scroll-margin-top:100px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 28px}.gallery figure:only-child{max-width:500px}figure{margin:0;min-width:0}.image-button{border:0;background:#f1f1f1;display:block;width:100%;height:330px;padding:10px}.image-button img{display:block;max-height:100%;max-width:100%;height:auto;width:auto;object-fit:contain;margin:auto}figcaption{font-size:13px;line-height:1.6;color:#555;margin:9px 0 0}table{border-collapse:collapse;width:100%;margin:17px 0 24px;font-size:14px}th,td{border:1px solid #d6dce0;text-align:left;padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef2f4;font-weight:600}code{font-family:Consolas,monospace;font-size:.92em;background:#f1f1f1;padding:1px 4px}li{margin-bottom:10px}details{margin:24px 0;border-top:1px solid #ddd;padding-top:14px}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.65;background:#f7f7f7;padding:18px}input{display:block;width:100%;padding:10px;margin-top:7px;font:inherit;border:1px solid #aaa;border-radius:4px}.table-scroll{overflow:auto;max-height:580px}.table-scroll table{min-width:950px;font-size:12px}.table-scroll th{position:sticky;top:0}dialog{padding:18px;border:1px solid #bbb;max-width:95vw;max-height:95vh;background:#fff}dialog::backdrop{background:#0009}dialog img{max-width:88vw;max-height:82vh;object-fit:contain;display:block;margin:15px auto 0}dialog button{float:right;border:1px solid #bbb;background:white;border-radius:3px;padding:3px 10px}[hidden]{display:none!important}@media(max-width:700px){main{padding:0;margin:0}.document{padding:25px 20px}h1{font-size:25px}h2{font-size:19px}.gallery{grid-template-columns:1fr}.image-button{height:370px}header{position:relative;padding:13px 17px}}@media print{header{position:static}.document{box-shadow:none;padding:0}body{background:white}.image-button{height:230px}section,figure,table{break-inside:avoid}main{padding:0}nav.contents,nav.controls,dialog{display:none}}
+.more-photos{margin:18px 0 24px}.more-photos summary{font-size:14px;color:#555;font-weight:400}.date{margin-top:5px}.contents{padding-bottom:15px;border-bottom:1px solid #e4e6e8}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #245e7d;outline-offset:4px}dialog figcaption{clear:both}dialog{max-width:96vw} .lightbox-close{position:sticky;top:0} @media print{details:not([open]){display:none}}
+pre{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.5;background:#f7f8f9;border:1px solid #e3e6e8;border-radius:4px;padding:14px 16px;margin:18px 0;overflow-x:auto;white-space:pre;font-variant-ligatures:none}pre code{font-family:inherit;background:none;padding:0;font-size:inherit}code{font-family:Consolas,monospace;background:#f1f2f3;padding:1px 5px;border-radius:3px;font-size:.92em}blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid #d5dce2;background:#fafbfc;color:#3d4650}blockquote p{margin:6px 0}</style>
+<style>h2[id],h3[id]{scroll-margin-top:100px}
+.contents a.toc-sub{margin-left:14px;color:#6a747c}
+.contents a.toc-sub::before{content:"↳ ";color:#9aa4ab}
+.gallery.single{display:block;max-width:920px;margin-left:auto;margin-right:auto}
+.gallery.single figure:only-child{max-width:none}
+.gallery.single .image-button{height:auto;min-height:0;padding:12px;background:#f6f7f8}
+.gallery.single .image-button img{max-height:640px;max-width:100%;width:auto;height:auto}
+.gallery.portrait{grid-template-columns:repeat(2,minmax(0,430px));justify-content:center}
+.gallery.portrait .image-button{height:560px;background:#f6f7f8;padding:10px}
+.gallery:not(.single)>figure:last-child:nth-child(odd){grid-column:1/-1;max-width:680px;width:100%;margin-left:auto;margin-right:auto}
+.document figure{margin-top:24px;margin-bottom:28px}
+.document figcaption strong{color:#39454e}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:17px 0 24px}
+.table-wrap table{min-width:680px;margin:0}
+.table-wrap:focus-visible{outline:2px solid #245e7d;outline-offset:4px}
+@media(max-width:700px){h1{font-size:23px}.contents a.toc-sub{margin-left:8px}.gallery.portrait{grid-template-columns:1fr}.gallery .image-button,.gallery.portrait .image-button{height:auto;min-height:0;padding:5px}.gallery .image-button img{max-height:none}.document figure{margin-top:20px;margin-bottom:24px}}</style>
+</head>
+<body>
+<header><strong>作业 7 · TVA 工牌外壳制作</strong><nav class="controls"><button data-view="zh" class="active" aria-pressed="true">中文</button><button data-view="en" aria-pressed="false">English</button></nav></header>
+<main>
+<article id="doc-zh" class="document"><h1>作业 7｜TVA 工牌外壳制作</h1><p class="date">261228</p><nav class="contents"><a href="#zh-1">PCB 下单和到货</a><a href="#zh-2">从心形按钮到简化工牌壳</a><a href="#zh-3">激光切割透明前板</a><a href="#zh-4">打印外框并试装</a><a href="#zh-5">在上压条上补回双角</a></nav>
+<h2 id="zh-1">PCB 下单和到货</h2>
+<p>上一节课我做完了 PCB，跑过 DRC 后就下单了。我选了 1.6 mm 厚的绿色板，因为 OSP 可以免费打样，我就用这个工艺体验了一次订做 PCB。板子到手后，我先用裸板试装，看看四个角的孔能不能和外壳对上。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="PCB 下单参数中记录的无铅 OSP 和线路全测"><img src="images/261228/pcb-order-options.png" alt="PCB 下单参数中记录的无铅 OSP 和线路全测" loading="lazy"></button><figcaption>图 01｜PCB 下单参数中记录的无铅 OSP 和线路全测。</figcaption></figure></div>
+
+<h2 id="zh-2">从心形按钮到简化工牌壳</h2>
+<p>一开始我想把 Loki 的双角和一颗心形按钮都做进外壳。我把心脏放在世界树的根部，想象按住它时，树上的灯依次亮起来。</p>
+<p>第一次制作时，我先简化了外壳。背面用上下两条打印压条压住 PCB 的四角，世界树丝印还能看到。证件照的一面用透明亚克力保护。前板和打印外框的主体轮廓对齐，顶部多出一个挂绳环，做好以后就能像工牌一样穿绳。</p>
+<p>PCB 原来就在圆角矩形的四个角留了安装孔，孔径是 3.2 mm。我让外框、压条和前板沿用这个孔位。前板用 3 mm 透明亚克力，PCB 厚 1.6 mm。外框背缘和压条圆脚在同一段装配高度上各缩短 1 mm，整套夹层只减 1 mm，抵消了前板从 2 mm 改成 3 mm 增加的厚度。最后用四颗 M3×20 螺丝把它们夹在一起，螺丝从世界树侧穿入，螺母在证件照侧。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="带 Loki 双角的初版手绘"><img src="images/261228/enclosure-sketch.jpg" alt="带 Loki 双角的初版手绘" loading="lazy"></button><figcaption>图 02｜带 Loki 双角的初版手绘。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="双角侧视草图"><img src="images/261228/horn-side-sketch.jpg" alt="双角侧视草图" loading="lazy"></button><figcaption>图 03｜双角侧视草图。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="简化成顶部一体挂绳环的草图"><img src="images/261228/lanyard-sketch.jpg" alt="简化成顶部一体挂绳环的草图" loading="lazy"></button><figcaption>图 04｜简化成顶部一体挂绳环的草图。</figcaption></figure></div>
+
+<h2 id="zh-3">激光切割透明前板</h2>
+<p>前板是一个有四个通孔的圆角矩形。我沿用了上次切瓦楞纸时的排版流程，不过这次材料是透明的，碰到了测距问题。</p>
+<p>第一次我撕掉保护膜，用自动测距后开始切割，切出来的边缘有焦痕。沙威老师在现场解释，透明亚克力让机器读到了下方的距离，焦点和板面没有对准。第二次，我在老师指导下用不透明的纸作测距目标，手动选点读到 40.1 mm，再拿走纸切割。40.1 mm 是这次摆放的读数。保护膜的处理我以前遇到过不同做法，这次按现场要求操作。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="四孔圆角前板在激光切割软件中的排版"><img src="images/261228/acrylic-cut-layout.png" alt="四孔圆角前板在激光切割软件中的排版" loading="lazy"></button><figcaption>图 05｜四孔圆角前板在激光切割软件中的排版。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="激光设备工作区的定位界面"><img src="images/261228/laser-bed-view.png" alt="激光设备工作区的定位界面" loading="lazy"></button><figcaption>图 06｜激光设备工作区的定位界面。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="激光设备中透明料板的定位画面"><img src="images/261228/laser-material-view.png" alt="激光设备中透明料板的定位画面" loading="lazy"></button><figcaption>图 07｜激光设备中透明料板的定位画面。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="激光切割机内的透明板和纸张"><img src="images/261228/laser-paper-setup.jpg" alt="激光切割机内的透明板和纸张" loading="lazy"></button><figcaption>图 08｜激光切割机内的透明板和纸张。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="激光机内的材料与加工轮廓"><img src="images/261228/laser-machine.jpg" alt="激光机内的材料与加工轮廓" loading="lazy"></button><figcaption>图 09｜激光机内的材料与加工轮廓。</figcaption></figure></div>
+
+<h2 id="zh-4">打印外框并试装</h2>
+<p>我在 Bambu Studio 里把带环外框和两根压条放到同一盘，选 H2D。外框用证件照侧贴床，压条用面积大的长横梁贴床，两只圆脚朝上。切片时还能看见侧面的 USB 缺口，它给 Nano 的插头留出伸入外框的空间。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="外框与两根压条放在 H2D 的同一盘"><img src="images/261228/h2d-arrangement.png" alt="外框与两根压条放在 H2D 的同一盘" loading="lazy"></button><figcaption>图 10｜外框与两根压条放在 H2D 的同一盘。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="切片预览确认 USB 缺口和三件零件"><img src="images/261228/h2d-slice.png" alt="切片预览确认 USB 缺口和三件零件" loading="lazy"></button><figcaption>图 11｜切片预览确认 USB 缺口和三件零件。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="导出单盘切片文件的菜单"><img src="images/261228/h2d-export.png" alt="导出单盘切片文件的菜单" loading="lazy"></button><figcaption>图 12｜导出单盘切片文件的菜单。</figcaption></figure></div>
+<p>第一次打印和切割的部件都能装上。裸 PCB 放进外框后，三者的四角安装孔对得上，螺丝也能穿过去。绿色阻焊和黄色外框放在一起有 Loki 的配色，我很喜欢这个实际做出来的效果。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="裸板、黄色外框和压条的首次装配实拍"><img src="images/261228/assembled-back.jpg" alt="裸板、黄色外框和压条的首次装配实拍" loading="lazy"></button><figcaption>图 13｜裸板、黄色外框和压条的首次装配实拍。</figcaption></figure></div>
+
+<h2 id="zh-5">在上压条上补回双角</h2>
+<p>确认外框和透明板装得上之后，我在装配照片上画了双角，想看看只换上压条能不能把头盔的造型加回来。我尝试从压条外侧向前伸出立体角，再把角尖的回勾收浅。螺丝孔和压脚沿用原位置，原来的挂绳环也保留。这一步记录到改模和切片，实物照片拍的是装角前的裸板试装。焊接、通电和灯效留到后面的记录。</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="在装配照片上手绘标出双角的位置"><img src="images/261228/horn-markup.jpg" alt="在装配照片上手绘标出双角的位置" loading="lazy"></button><figcaption>图 14｜在装配照片上手绘标出双角的位置。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="双角造型在 Bambu Studio 中的模型检查"><img src="images/261228/horn-geometry.png" alt="双角造型在 Bambu Studio 中的模型检查" loading="lazy"></button><figcaption>图 15｜双角造型在 Bambu Studio 中的模型检查。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="双角模型的支撑预览"><img src="images/261228/horn-supports.png" alt="双角模型的支撑预览" loading="lazy"></button><figcaption>图 16｜双角模型的支撑预览。</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="从另一角度检查双角下方的支撑"><img src="images/261228/horn-support-detail.png" alt="从另一角度检查双角下方的支撑" loading="lazy"></button><figcaption>图 17｜从另一角度检查双角下方的支撑。</figcaption></figure></div>
+</article>
+<article id="doc-en" class="document" hidden><h1>Assignment 7 | TVA Badge Enclosure Fabrication</h1><p class="date">261228</p><nav class="contents"><a href="#en-1">Ordering the PCB</a><a href="#en-2">From a heart-shaped button to a simpler badge case</a><a href="#en-3">Laser-cutting the acrylic faceplate</a><a href="#en-4">Printing and test fitting</a><a href="#en-5">Bringing the horns back on the upper bar</a></nav>
+<h2 id="en-1">Ordering the PCB</h2>
+<p>I ordered the PCB after running the design-rule check. I chose a 1.6 mm green board with an OSP finish because that option let me try the fabrication service with a free sample. When the boards arrived, I used a bare board to check whether the four mounting holes lined up with the enclosure.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="PCB order options showing lead-free OSP and full electrical testing"><img src="images/261228/pcb-order-options.png" alt="PCB order options showing lead-free OSP and full electrical testing" loading="lazy"></button><figcaption>Figure 01 | PCB order options showing lead-free OSP and full electrical testing.</figcaption></figure></div>
+
+<h2 id="en-2">From a heart-shaped button to a simpler badge case</h2>
+<p>My first sketches had Loki's horns and a heart-shaped button at the roots of the World Tree. I imagined holding the heart down to light the LEDs in sequence.</p>
+<p>For the first build, I used two printed bars to hold the PCB at its four corners, leaving the tree silkscreen visible. A transparent acrylic panel protects the badge face. The panel follows the outline of the printed frame, which has a lanyard loop at the top.</p>
+<p>The PCB already had four 3.2 mm mounting holes. I carried those positions through the frame, bars and front panel. When I switched from 2 to 3 mm acrylic, I shortened the rear frame and the bar feet by 1 mm at the same interface, taking 1 mm out of the assembled stack. Four M3×20 screws enter from the World Tree side and the nuts sit on the badge face.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Early enclosure sketch with Loki horns"><img src="images/261228/enclosure-sketch.jpg" alt="Early enclosure sketch with Loki horns" loading="lazy"></button><figcaption>Figure 02 | Early enclosure sketch with Loki horns.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Side-view study of the horns"><img src="images/261228/horn-side-sketch.jpg" alt="Side-view study of the horns" loading="lazy"></button><figcaption>Figure 03 | Side-view study of the horns.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Sketch of the simplified frame with a lanyard loop"><img src="images/261228/lanyard-sketch.jpg" alt="Sketch of the simplified frame with a lanyard loop" loading="lazy"></button><figcaption>Figure 04 | Sketch of the simplified frame with a lanyard loop.</figcaption></figure></div>
+
+<h2 id="en-3">Laser-cutting the acrylic faceplate</h2>
+<p>I used the layout workflow from the cardboard assignment for the rounded panel and its four holes. With clear acrylic, the distance measurement needed more attention.</p>
+<p>On my first cut I removed the protective film and used automatic measurement. The edges came out scorched. Saverio explained that the reading had picked up a surface below the clear sheet. For the second attempt, I used an opaque sheet of paper as the target under his guidance. The manual reading at that point was 40.1 mm. I removed the paper before cutting. That distance was specific to this setup. I followed the lab's instructions for handling the protective film.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Laser software layout for the rounded four-hole faceplate"><img src="images/261228/acrylic-cut-layout.png" alt="Laser software layout for the rounded four-hole faceplate" loading="lazy"></button><figcaption>Figure 05 | Laser software layout for the rounded four-hole faceplate.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Positioning view of the laser work area"><img src="images/261228/laser-bed-view.png" alt="Positioning view of the laser work area" loading="lazy"></button><figcaption>Figure 06 | Positioning view of the laser work area.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Positioning the clear stock on the laser bed"><img src="images/261228/laser-material-view.png" alt="Positioning the clear stock on the laser bed" loading="lazy"></button><figcaption>Figure 07 | Positioning the clear stock on the laser bed.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Clear stock and a sheet of paper inside the laser cutter"><img src="images/261228/laser-paper-setup.jpg" alt="Clear stock and a sheet of paper inside the laser cutter" loading="lazy"></button><figcaption>Figure 08 | Clear stock and a sheet of paper inside the laser cutter.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Stock and cut outlines inside the laser cutter"><img src="images/261228/laser-machine.jpg" alt="Stock and cut outlines inside the laser cutter" loading="lazy"></button><figcaption>Figure 09 | Stock and cut outlines inside the laser cutter.</figcaption></figure></div>
+
+<h2 id="en-4">Printing and test fitting</h2>
+<p>I put the frame and both bars on the same H2D plate in Bambu Studio. The badge face of the frame rested on the bed. The broad faces of the bars went down with their round feet pointing up. The slice preview also showed the side notch that gives the Nano's USB plug clearance.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="The frame and both retaining bars arranged on one H2D plate"><img src="images/261228/h2d-arrangement.png" alt="The frame and both retaining bars arranged on one H2D plate" loading="lazy"></button><figcaption>Figure 10 | The frame and both retaining bars arranged on one H2D plate.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Slice preview showing the USB notch and all three parts"><img src="images/261228/h2d-slice.png" alt="Slice preview showing the USB notch and all three parts" loading="lazy"></button><figcaption>Figure 11 | Slice preview showing the USB notch and all three parts.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Export menu for the sliced plate"><img src="images/261228/h2d-export.png" alt="Export menu for the sliced plate" loading="lazy"></button><figcaption>Figure 12 | Export menu for the sliced plate.</figcaption></figure></div>
+<p>The printed frame, acrylic and bare PCB lined up at all four holes, and the screws went through. I liked how the actual green solder mask and yellow frame brought Loki's colours into the build.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="First physical fit of the bare PCB, yellow frame and bars"><img src="images/261228/assembled-back.jpg" alt="First physical fit of the bare PCB, yellow frame and bars" loading="lazy"></button><figcaption>Figure 13 | First physical fit of the bare PCB, yellow frame and bars.</figcaption></figure></div>
+
+<h2 id="en-5">Bringing the horns back on the upper bar</h2>
+<p>After the first fit, I sketched the horns over a photo to see if I could bring back the helmet shape by replacing only the upper bar. I tried projecting the horns from the outer face of the bar and then reduced the curl at their tips. The mounting holes, feet and original lanyard loop stay in place. The horn update reached the modelling and slicing stage. The physical photo shows the bare-board fit before the horns were added. Soldering, power-on and lighting tests are reserved for a later entry.</p>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Hand-drawn horn placement over the assembly photo"><img src="images/261228/horn-markup.jpg" alt="Hand-drawn horn placement over the assembly photo" loading="lazy"></button><figcaption>Figure 14 | Hand-drawn horn placement over the assembly photo.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Checking the horn geometry in Bambu Studio"><img src="images/261228/horn-geometry.png" alt="Checking the horn geometry in Bambu Studio" loading="lazy"></button><figcaption>Figure 15 | Checking the horn geometry in Bambu Studio.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Support preview for the horn model"><img src="images/261228/horn-supports.png" alt="Support preview for the horn model" loading="lazy"></button><figcaption>Figure 16 | Support preview for the horn model.</figcaption></figure></div>
+<div class="gallery single"><figure><button class="image-button" type="button" aria-label="Another angle on the supports under the horns"><img src="images/261228/horn-support-detail.png" alt="Another angle on the supports under the horns" loading="lazy"></button><figcaption>Figure 17 | Another angle on the supports under the horns.</figcaption></figure></div>
+</article>
+</main>
+<dialog><button type="button" aria-label="关闭图片 Close image">关闭 Close</button><img alt=""></dialog>
+<script>
+const docs=["zh","en"];
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
+const view=b.dataset.view;
+docs.forEach(id=>document.getElementById("doc-"+id).hidden=id!==view);
+document.querySelectorAll("[data-view]").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on));});
+document.documentElement.lang=view==="en"?"en":"zh-CN";
+window.scrollTo({top:0,behavior:"instant"});
+}));
+const dialog=document.querySelector("dialog");
+document.querySelectorAll(".image-button").forEach(b=>b.addEventListener("click",()=>{
+dialog.querySelector("img").src=b.querySelector("img").src;
+dialog.querySelector("img").alt=b.getAttribute("aria-label");
+dialog.showModal();
+}));
+dialog.querySelector("button").onclick=()=>dialog.close();
+dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+</script>
+</body>
+</html>

@@ -53,11 +53,19 @@ A self-initiated practice, not an assigned course brief. Starting from zero with
 
 [中文记录](assignments/assignment-06/README.md) · [English record](assignments/assignment-06/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-06/tva-261221-bilingual-review.html)
 
-[261228 TVA badge enclosure fabrication](assignments/261228-tva-enclosure/README.en.md)
-
 The record first revisits the Arduino Nano breakout board made with the teacher on the morning of 261215, then follows the TVA badge from hand-drawn V1–V3 and the schematic through PCB placement to the full-board silkscreen views, with engineering reference tables from the final project.
 
 > Status: PCB DRC in the final `Loki` project shows 126 checks with no problems found; one schematic warning remains. The board has not been fabricated or powered, the lighting behaviour is still an idea, the enclosure only has reserved mounting holes, and no instructor review conclusion was provided.
+
+## Assignment 7 | TVA Badge Enclosure Fabrication
+
+261228 · Enclosure fabrication and fit test
+
+[中文记录](assignments/261228-tva-enclosure/README.md) · [English](assignments/261228-tva-enclosure/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/261228-tva-enclosure/tva-261228-bilingual-review.html)
+
+The record follows PCB ordering, enclosure simplification, focus measurement for laser-cut acrylic, 3D printing, the bare-board fit test and horn revisions.
+
+> Status: the bare board has been test-fitted. The horn add-on is documented through modelling and slicing.
 
 ## License
 
