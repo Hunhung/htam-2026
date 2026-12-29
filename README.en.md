@@ -13,7 +13,7 @@
 
 [中文记录](course-notes/2026-12-29-pcb-soldering/README.md) · [English record](course-notes/2026-12-29-pcb-soldering/README.en.md)
 
-Covers soldering safety, solder and hand soldering, through-hole and SMD soldering, BOM and parts preparation, PCB inspection, and testing/troubleshooting.
+Covers soldering safety, solder and hand soldering, through-hole and SMD soldering, BOM and parts preparation, and testing/troubleshooting.
 
 ## Assignment 1 3D scanning and model combination
 

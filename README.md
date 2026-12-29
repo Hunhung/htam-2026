@@ -13,7 +13,7 @@
 
 [中文记录](course-notes/2026-12-29-pcb-soldering/README.md) · [English](course-notes/2026-12-29-pcb-soldering/README.en.md)
 
-记录焊接安全、焊锡与手工焊接、通孔与贴片焊接、BOM 与备料、PCB 检查及测试排错等课堂知识要点。
+记录焊接安全、焊锡与手工焊接、通孔与贴片焊接、BOM 与备料及测试排错等课堂知识要点。
 
 ## 第一次作业：3D 扫描与模型组合
 

@@ -24,10 +24,6 @@ Before soldering through-hole parts, check the board side and use tape to hold c
 
 Before soldering, prepare a bill of materials (BOM) listing the Arduino, pin headers, resistors, LEDs and other parts with quantities. Count and collect the parts by group according to the list before starting work.
 
-### 5. PCB Inspection
-
-Check that all traces are connected and route any unconnected pins to confirm the connection. Arrange resistors and other parts neatly to make routing easier.
-
-### 6. Testing and Troubleshooting
+### 5. Testing and Troubleshooting
 
 On first power-up, perform a smoke test and watch for smoke or an abnormal smell. If the power indicator LED lights, the supply circuit is usually free of an obvious short. An infrared camera can locate local overheating and help identify a short circuit. If Arduino code fails to upload, try selecting “ATmega328P (Old Bootloader)” in the IDE processor menu.
