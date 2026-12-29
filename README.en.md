@@ -59,7 +59,7 @@ The record first revisits the Arduino Nano breakout board made with the teacher 
 
 ## Assignment 7 | TVA Badge Enclosure Fabrication
 
-261228 · Enclosure fabrication and fit test
+2026.12.28 · Enclosure fabrication and fit test
 
 [中文记录](assignments/assignment-07/README.md) · [English](assignments/assignment-07/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-07/tva-261228-bilingual-review.html)
 
@@ -69,7 +69,7 @@ The record follows PCB ordering, enclosure simplification, focus measurement for
 
 ## Assignment 8 | Soldering and Testing the TVA Badge
 
-261229 · Soldering, lighting tests and final assembly
+2026.12.29 · Soldering, lighting tests and final assembly
 
 [中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md) · [Bilingual page (online)](https://hunhung.github.io/htam-2026/assignments/assignment-08/tva-261229-bilingual-review.html)
 

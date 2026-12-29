@@ -59,7 +59,7 @@
 
 ## 第七次作业：TVA 工牌外壳制作
 
-261228 · 外壳制作与试装
+2026.12.28 · 外壳制作与试装
 
 [中文记录](assignments/assignment-07/README.md) · [English](assignments/assignment-07/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-07/tva-261228-bilingual-review.html)
 
@@ -69,7 +69,7 @@
 
 ## 第八次作业：TVA 工牌焊接与灯效测试
 
-261229 · 课堂焊接、灯效测试与最终拼装
+2026.12.29 · 课堂焊接、灯效测试与最终拼装
 
 [中文记录](assignments/assignment-08/README.md) · [English](assignments/assignment-08/README.en.md) · [双语网页版（在线）](https://hunhung.github.io/htam-2026/assignments/assignment-08/tva-261229-bilingual-review.html)
 
