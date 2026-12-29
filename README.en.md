@@ -4,8 +4,16 @@
 
 | Content | Entry |
 | --- | --- |
-| Course notes and reflections | [course-notes](course-notes/) |
+| Course notes and reflections | [course-notes](course-notes/README.en.md) |
 | Assignment records | [assignments](assignments/README.en.md) |
+
+## Course notes: PCB Soldering, Inspection and Testing
+
+2026.12.29 · Week 16
+
+[中文记录](course-notes/2026-12-29-pcb-soldering/README.md) · [English record](course-notes/2026-12-29-pcb-soldering/README.en.md)
+
+Covers soldering safety, solder and hand soldering, through-hole and SMD soldering, BOM and parts preparation, PCB inspection, and testing/troubleshooting.
 
 ## Assignment 1 3D scanning and model combination
 

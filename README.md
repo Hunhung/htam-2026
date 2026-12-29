@@ -4,8 +4,16 @@
 
 | 内容 | 入口 |
 | --- | --- |
-| 课程笔记与心得 / Course notes and reflections | [course-notes](course-notes/) |
+| 课程笔记与心得 / Course notes and reflections | [course-notes](course-notes/README.md) |
 | 作业完成记录 / Assignment records | [assignments](assignments/) |
+
+## 课程记录：PCB 焊接、检查与测试
+
+2026.12.29 · 第 16 周
+
+[中文记录](course-notes/2026-12-29-pcb-soldering/README.md) · [English](course-notes/2026-12-29-pcb-soldering/README.en.md)
+
+记录焊接安全、焊锡与手工焊接、通孔与贴片焊接、BOM 与备料、PCB 检查及测试排错等课堂知识要点。
 
 ## 第一次作业：3D 扫描与模型组合
 

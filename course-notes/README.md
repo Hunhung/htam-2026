@@ -1,5 +1,9 @@
 # 课程笔记与心得 · Course Notes
 
-笔记还在整理，暂未发布。作业记录见 [assignments](../assignments/)。
+[中文](README.md) | [English](README.en.md)
 
-Notes are still being organized and not published yet. See [assignments](../assignments/) for the assignment records.
+| 日期 | 主题 | 中文 | English |
+| --- | --- | --- | --- |
+| 2026.12.29 · 第 16 周 | PCB 焊接、检查与测试 | [课堂记录](2026-12-29-pcb-soldering/README.md) | [Class notes](2026-12-29-pcb-soldering/README.en.md) |
+
+作业记录见 [assignments](../assignments/)。
